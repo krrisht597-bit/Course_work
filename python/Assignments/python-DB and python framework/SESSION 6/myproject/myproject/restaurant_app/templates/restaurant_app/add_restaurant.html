@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Restaurant</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; }
+        .errors { color: red; font-size: 0.9em; margin-bottom: 10px; }
+        .field { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 4px; }
+        input { width: 100%; padding: 6px; box-sizing: border-box; }
+        button { padding: 8px 16px; }
+    </style>
+</head>
+<body>
+    <h2>Add Restaurant</h2>
+
+    <!-- Task 3: Display validation errors above the form fields -->
+    {% if form.errors %}
+        <div class="errors">
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <!-- Task 2: POST method used here. Task 4: CSRF token included -->
+    <form method="POST" action="{% url 'add_restaurant' %}">
+        {% csrf_token %}
+
+        <div class="field">
+            {{ form.restaurant_name.label_tag }}
+            {{ form.restaurant_name }}
+            {% if form.restaurant_name.errors %}
+                <div class="errors">{{ form.restaurant_name.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field">
+            {{ form.cuisine_type.label_tag }}
+            {{ form.cuisine_type }}
+            {% if form.cuisine_type.errors %}
+                <div class="errors">{{ form.cuisine_type.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field">
+            {{ form.contact_email.label_tag }}
+            {{ form.contact_email }}
+            {% if form.contact_email.errors %}
+                <div class="errors">{{ form.contact_email.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

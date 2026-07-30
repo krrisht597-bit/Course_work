@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Added</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; }
+        table { border-collapse: collapse; width: 100%; }
+        td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h2>Restaurant Added Successfully!</h2>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Restaurant Name</td><td>{{ data.restaurant_name }}</td></tr>
+        <tr><td>Cuisine Type</td><td>{{ data.cuisine_type }}</td></tr>
+        <tr><td>Contact Email</td><td>{{ data.contact_email }}</td></tr>
+    </table>
+    <p><a href="{% url 'add_restaurant' %}">Add another restaurant</a></p>
+</body>
+</html>
