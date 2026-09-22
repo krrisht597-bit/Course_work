@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout | Modern Jackets{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+{% block header_class %}header--solid{% endblock %}
+
+{% block content %}
+   <section class="cart container">
+      <h1 class="section__title">Checkout</h1>
+
+      <div class="cart__list">
+         {% for item in items %}
+         <article class="cart__item">
+            <img src="{% static item.product.image %}" alt="{{ item.product.name }}" class="cart__img">
+            <div class="cart__info">
+               <h3 class="cart__name">{{ item.product.name }}</h3>
+               <p class="cart__meta">Qty: {{ item.quantity }} &times; ${{ item.product.price }}</p>
+            </div>
+            <p class="cart__subtotal">${{ item.subtotal }}</p>
+         </article>
+         {% endfor %}
+      </div>
+
+      <div class="cart__total">
+         <span>Total</span>
+         <span>${{ total }}</span>
+      </div>
+
+      <form method="POST" class="contact__form">
+         {% csrf_token %}
+         {{ form.as_p }}
+         <button type="submit" class="home__button"><i class="ri-shopping-bag-4-fill"></i> Place Order</button>
+      </form>
+   </section>
+{% endblock %}

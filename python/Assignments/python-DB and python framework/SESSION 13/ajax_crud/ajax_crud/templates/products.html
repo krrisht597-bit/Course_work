@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Wishlist</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="brand">⚡ AJAX Lab</span>
+        <a href="/">Home</a>
+        <a href="/songs">Task 1: Songs</a>
+        <a href="/products">Task 2: Wishlist</a>
+        <a href="/watchlist">Task 3: Watch Later</a>
+        <a href="/debug">Task 4: Debug</a>
+    </nav>
+    <div class="container">
+        <h2>🛒 My Wishlist</h2>
+        <p class="subtitle">"Remove from Wishlist" sends a DELETE request and updates the DOM on success.</p>
+
+        <div id="product-list">
+            {% for product in products %}
+            <div class="product-card" id="product-{{ product.id }}">
+                <div class="product-emoji">{{ product.image }}</div>
+                <div class="product-details">
+                    <strong>{{ product.name }}</strong>
+                    <div class="price">₹{{ product.price }}</div>
+                </div>
+                <button class="btn-wishlist" onclick="removeFromWishlist({{ product.id }}, this)">Remove from Wishlist</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/products.js') }}"></script>
+</body>
+</html>

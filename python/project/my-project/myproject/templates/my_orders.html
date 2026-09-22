@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | Modern Jackets{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+{% block header_class %}header--solid{% endblock %}
+
+{% block content %}
+   <section class="cart container">
+      <h1 class="section__title">My Orders</h1>
+
+      {% if orders %}
+      <div class="cart__list">
+         {% for order in orders %}
+         <article class="cart__item">
+            <div class="cart__info">
+               <h3 class="cart__name">Order #{{ order.id }} &mdash; {{ order.get_status_display }}</h3>
+               <p class="cart__meta">
+                Placed on {{ order.created_at|date:"d M Y, H:i" }} &middot;
+                Payment: {{ order.get_payment_status_display }}
+            </p>
+            </div>
+            <p class="cart__subtotal">${{ order.total }}</p>
+            <a href="{% url 'order_detail' order.id %}" class="cart__remove" aria-label="View order">
+               <i class="ri-eye-fill"></i>
+            </a>
+         </article>
+         {% endfor %}
+      </div>
+      {% else %}
+      <p class="cart__empty">You haven't placed any orders yet. <a href="{% url 'categories' %}">Browse jackets</a>.</p>
+      {% endif %}
+   </section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | Modern Jackets{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+{% block header_class %}header--solid{% endblock %}
+
+{% block content %}
+   <section class="contact container">
+      <h1 class="section__title">Create Account</h1>
+      <form method="POST" class="contact__form">
+         {% csrf_token %}
+         {{ form.as_p }}
+         <button type="submit" class="home__button">Sign Up</button>
+      </form>
+      <p class="about__text">Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+   </section>
+{% endblock %}

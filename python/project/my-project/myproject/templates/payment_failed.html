@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Failed | Modern Jackets{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+{% block header_class %}header--solid{% endblock %}
+
+{% block content %}
+   <section class="cart container">
+      <h1 class="section__title">Payment Failed</h1>
+      <p class="about__text">
+         We couldn't verify the payment for Order #{{ order.id }}. No amount was charged
+         if the payment window was closed before completing. You can try again from your cart.
+      </p>
+      <a href="{% url 'cart' %}" class="home__button">Back to Cart</a>
+   </section>
+{% endblock %}

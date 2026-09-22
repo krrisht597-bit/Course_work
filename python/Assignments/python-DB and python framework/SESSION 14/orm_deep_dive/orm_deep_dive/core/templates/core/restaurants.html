@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h3>Task 1 — Chinese restaurants with rating &gt; 4</h3>
+<p class="text-muted">
+    <code>Restaurant.objects.filter(cuisine='Chinese', rating__gt=4)</code>
+</p>
+
+<div class="card">
+    <table class="table mb-0">
+        <thead class="table-light">
+            <tr><th>Name</th><th>Cuisine</th><th>Rating</th></tr>
+        </thead>
+        <tbody>
+            {% for r in restaurants %}
+            <tr>
+                <td>{{ r.name }}</td>
+                <td>{{ r.cuisine }}</td>
+                <td>{{ r.rating }} ★</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-center text-muted py-4">No matching restaurants. Run <code>seed_data</code> first.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

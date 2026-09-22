@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug: Fix the Delete Bug</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="brand">⚡ AJAX Lab</span>
+        <a href="/">Home</a>
+        <a href="/songs">Task 1: Songs</a>
+        <a href="/products">Task 2: Wishlist</a>
+        <a href="/watchlist">Task 3: Watch Later</a>
+        <a href="/debug">Task 4: Debug</a>
+    </nav>
+    <div class="container" style="max-width: 900px;">
+        <h2>🐞 Task 4 — Debug the Delete Bug</h2>
+        <p class="subtitle">
+            Scenario: a fetch() DELETE call removes the playlist on the server, but the UI doesn't
+            update. Try deleting from both lists below to see the bug — and the fix — live.
+        </p>
+
+        <div class="code-note">
+            <strong>The bug:</strong> the broken version's <code>.then()</code> only logs a success
+            message — it never touches the DOM, so the deleted playlist stays visible until you
+            refresh the page.
+        </div>
+
+        <div class="debug-columns">
+            <div class="debug-col broken">
+                <h3>❌ Broken version</h3>
+                <div id="broken-list">
+                    {% for p in playlists %}
+                    <div class="song-item" id="broken-{{ p.id }}">
+                        <div class="song-info"><strong>{{ p.name }}</strong></div>
+                        <button class="btn-delete" onclick="deletePlaylistBroken({{ p.id }}, this)">Delete</button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="debug-col fixed">
+                <h3>✅ Fixed version</h3>
+                <div id="fixed-list">
+                    {% for p in playlists %}
+                    <div class="song-item" id="fixed-{{ p.id }}">
+                        <div class="song-info"><strong>{{ p.name }}</strong></div>
+                        <button class="btn-delete" onclick="deletePlaylistFixed({{ p.id }}, this)">Delete</button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-top:30px;">The code side by side</h3>
+        <p class="subtitle">static/js/debug_broken.js vs static/js/debug_fixed.js</p>
+        <pre style="background:#1e1e1e; color:#eee; padding:16px; border-radius:8px; overflow-x:auto; font-size:13px;">
+// ❌ BROKEN — deletes on the server but never updates the DOM
+function deletePlaylistBroken(id) {
+    fetch(`/api/playlists/${id}`, { method: 'DELETE' })
+        .then(response => response.json())
+        .then(data => {
+            console.log(data.message);   // <-- bug: nothing removes the element!
+        });
+}
+
+// ✅ FIXED — grabs the element and removes it inside .then()
+function deletePlaylistFixed(id) {
+    fetch(`/api/playlists/${id}`, { method: 'DELETE' })
+        .then(response => {
+            if (!response.ok) throw new Error('Delete failed');
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById(`fixed-${id}`).remove();  // fix: update the DOM
+            showToast(data.message);
+        })
+        .catch(err => console.error(err));
+}
+        </pre>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/debug_broken.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/debug_fixed.js') }}"></script>
+</body>
+</html>

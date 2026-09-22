@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+db.sqlite3
+user_uploads/profile_pics/
+!user_uploads/defaults/
+*.log

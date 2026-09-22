@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Forgot Password{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f2f4f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            padding: 32px 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 380px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #222;
+            text-align: center;
+        }
+        p.subtitle {
+            color: #666;
+            text-align: center;
+            margin-top: -8px;
+            font-size: 14px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+        button {
+            width: 100%;
+            padding: 11px;
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover { background: #4338ca; }
+        .messages { list-style: none; padding: 0; margin: 0 0 16px 0; }
+        .messages li {
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .messages .success { background: #e6f7ec; color: #1a7f37; border: 1px solid #b8e6c5; }
+        .messages .error { background: #fdecea; color: #b3261e; border: 1px solid #f5c2be; }
+        .errorlist { color: #b3261e; font-size: 13px; padding-left: 18px; }
+        .footer-link { text-align: center; margin-top: 14px; font-size: 13px; }
+        .footer-link a { color: #4f46e5; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

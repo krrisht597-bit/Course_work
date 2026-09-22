@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "Music Festival API - Session 5",
+    "description": "Collection for testing the Third-Party API Integration endpoints. Import this directly into Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "city",
+      "value": "London"
+    }
+  ],
+  "item": [
+    {
+      "name": "Music Weather - Get city weather",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/music-weather/{{city}}/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "music-weather", "{{city}}", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Task 5: check that the response contains both 'temperature' and 'description' keys",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Response contains temperature key\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('temperature_celsius');",
+              "});",
+              "",
+              "pm.test(\"Response contains description key\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('description');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Food Location - Geocode restaurant",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/food-location/?restaurant=Dominos Pizza",
+          "host": ["{{base_url}}"],
+          "path": ["api", "food-location", ""],
+          "query": [{ "key": "restaurant", "value": "Dominos Pizza" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response has latitude and longitude\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('latitude');",
+              "    pm.expect(jsonData).to.have.property('longitude');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Country Info - Get country facts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/country-info/India/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "country-info", "India", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response has capital and population\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('capital');",
+              "    pm.expect(jsonData).to.have.property('population');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GitHub Repos - List public repos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/github-repos/octocat/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "github-repos", "octocat", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response has repositories array\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('repositories');",
+              "    pm.expect(jsonData.repositories).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+Q: What is the difference between TokenAuthentication and SessionAuthentication in Django REST Framework?
+
+A: Both are ways for DRF to identify "who is making this request", but they
+work very differently and are meant for different kinds of clients.
+
+1. HOW THE CLIENT IS IDENTIFIED
+   - SessionAuthentication relies on Django's built-in session framework.
+     When a user logs in through a browser (e.g. via a login form or the
+     browsable API), Django creates a session on the server and sends the
+     browser a "sessionid" cookie. On every subsequent request, the browser
+     automatically attaches that cookie, and DRF looks up the session to
+     find the logged-in user.
+   - TokenAuthentication instead issues a unique, permanent token string to
+     each user (generated via rest_framework.authtoken, e.g. using
+     `python manage.py drf_create_token <username>` or a login endpoint).
+     The client stores this token itself and sends it manually on every
+     request in the header: `Authorization: Token <token_value>`.
+
+2. STATE
+   - SessionAuthentication is stateful — the server has to store session
+     data (in the database or cache) and look it up on every request.
+   - TokenAuthentication is (mostly) stateless from the server's point of
+     view — the token itself is the credential; the server just checks it
+     against the authtoken table. This makes it easier to scale across
+     multiple servers since there's no shared session store required.
+
+3. WHO USES IT
+   - SessionAuthentication is best suited for the same site/browser that
+     the user logged into — e.g. a Django app with server-rendered pages
+     plus some AJAX calls, or DRF's browsable API. It depends on cookies,
+     so it needs CSRF protection for unsafe methods (POST/PUT/DELETE).
+   - TokenAuthentication is best suited for external/non-browser clients —
+     mobile apps, single-page apps (React/Vue) calling the API from a
+     different domain, or third-party API consumers (like Postman/curl).
+     Since it doesn't rely on cookies, CSRF protection isn't needed for it.
+
+4. SECURITY CONSIDERATIONS
+   - Session cookies can be marked HttpOnly and Secure, and expire
+     automatically after a set time or on logout, which is convenient for
+     web apps.
+   - A DRF authtoken, by default, does NOT expire on its own and is the
+     same value on every request, so if it leaks it stays valid until
+     manually deleted/rotated. In production this is usually solved by
+     switching to short-lived JWTs or adding custom token expiry logic.
+
+5. CSRF
+   - SessionAuthentication requires CSRF tokens for unsafe HTTP methods
+     because the browser sends the session cookie automatically (even to
+     malicious sites), which is exactly what CSRF attacks exploit.
+   - TokenAuthentication does not need CSRF protection because the token
+     has to be explicitly attached in the Authorization header by the
+     client code — a malicious site cannot forge that header on its own.
+
+IN SHORT:
+Use SessionAuthentication when the frontend and backend are on the same
+site and the browser is already managing login/cookies for you (like a
+traditional Django app or the DRF browsable API). Use TokenAuthentication
+(or a more modern variant like JWT) when the client is a separate app —
+mobile, SPA, or another service — that needs to explicitly carry its own
+credential with every request and doesn't rely on browser cookies.

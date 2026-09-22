@@ -1,0 +1,33 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Welcome to {{ site_name }}{% endblock %}
+{% block header %}{{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2 style="margin-top:0; color:#111111;">Hi {{ username }}, welcome aboard! 🎉</h2>
+
+  <p>
+    Aapka account <strong>{{ site_name }}</strong> par successfully create ho gaya hai.
+    Hume khushi hai ki aap humare saath judd rahe hain.
+  </p>
+
+  <p>
+    Ab aap apne dashboard se saari features access kar sakte ho aur apna
+    profile customize kar sakte ho.
+  </p>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;">
+    <tr>
+      <td style="background-color:#4f46e5; border-radius:6px;">
+        <a href="#" style="display:inline-block; padding:12px 28px; color:#ffffff; text-decoration:none; font-weight:bold;">
+          Go to Dashboard
+        </a>
+      </td>
+    </tr>
+  </table>
+
+  <p style="color:#666666; font-size:13px;">
+    Agar aapne ye account create nahi kiya, to please is email ko ignore karein
+    ya humari support team se contact karein.
+  </p>
+{% endblock %}

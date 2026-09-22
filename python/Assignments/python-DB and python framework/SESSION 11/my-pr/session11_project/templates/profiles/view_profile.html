@@ -1,0 +1,20 @@
+{% extends "profiles/base.html" %}
+{% block title %}{{ profile.display_name }}'s Profile{% endblock %}
+
+{% block content %}
+{# TASK 4: Show uploaded picture, fall back to default if none uploaded #}
+{% if profile.has_profile_pic %}
+  <img class="avatar" src="{{ profile.profile_pic.url }}" alt="{{ profile.display_name }}'s profile picture">
+{% else %}
+  <img class="avatar" src="{{ MEDIA_URL }}defaults/default_avatar.png" alt="Default profile picture">
+{% endif %}
+
+<h2 style="text-align:center;">{{ profile.display_name|default:profile.user.username }}</h2>
+<p style="text-align:center; color:#8e8e8e;">{{ profile.bio|default:"No bio yet." }}</p>
+
+{% if profile.phone_number %}
+<p style="text-align:center;">📞 {{ profile.phone_number }}</p>
+{% endif %}
+
+<p style="text-align:center;"><a href="{% url 'edit_profile' %}">Edit profile</a></p>
+{% endblock %}

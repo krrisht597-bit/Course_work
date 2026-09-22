@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Complete Payment | Modern Jackets{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+{% block header_class %}header--solid{% endblock %}
+
+{% block content %}
+   <section class="cart container">
+      <h1 class="section__title">Complete Payment</h1>
+      <p class="about__text">
+         Order #{{ order.id }} &mdash; Total: <strong>${{ order.total }}</strong><br>
+         A secure Razorpay payment window should open automatically. If it doesn't,
+         click the button below.
+      </p>
+
+      <button id="rzp-pay-btn" class="home__button">
+         <i class="ri-shopping-bag-4-fill"></i> Pay ${{ order.total }}
+      </button>
+
+      <form id="rzp-verify-form" method="POST" action="{% url 'payment_verify' %}" style="display:none;">
+         {% csrf_token %}
+         <input type="hidden" name="razorpay_order_id" id="id_razorpay_order_id">
+         <input type="hidden" name="razorpay_payment_id" id="id_razorpay_payment_id">
+         <input type="hidden" name="razorpay_signature" id="id_razorpay_signature">
+      </form>
+   </section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+   function openRazorpayCheckout() {
+      var options = {
+         "key": "{{ razorpay_key_id }}",
+         "amount": "{{ amount_paise }}",
+         "currency": "INR",
+         "name": "Modern Jackets",
+         "description": "Order #{{ order.id }}",
+         "order_id": "{{ razorpay_order_id }}",
+         "prefill": {
+            "name": "{{ order.full_name }}",
+            "email": "{{ order.email }}",
+            "contact": "{{ order.phone }}"
+         },
+         "handler": function (response) {
+            document.getElementById('id_razorpay_order_id').value = response.razorpay_order_id;
+            document.getElementById('id_razorpay_payment_id').value = response.razorpay_payment_id;
+            document.getElementById('id_razorpay_signature').value = response.razorpay_signature;
+            document.getElementById('rzp-verify-form').submit();
+         },
+         "modal": {
+            "ondismiss": function () {
+               // User closed the popup without paying — order stays "pending_payment".
+               // They can retry from the My Orders page.
+            }
+         }
+      };
+      var rzp = new Razorpay(options);
+      rzp.open();
+   }
+
+   document.getElementById('rzp-pay-btn').addEventListener('click', openRazorpayCheckout);
+   // Auto-open once on page load
+   window.addEventListener('load', openRazorpayCheckout);
+</script>
+{% endblock %}

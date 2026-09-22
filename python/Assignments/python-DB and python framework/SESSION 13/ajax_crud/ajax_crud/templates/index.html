@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Session 13 - AJAX CRUD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="brand">⚡ AJAX Lab</span>
+        <a href="/songs">Task 1: Songs</a>
+        <a href="/products">Task 2: Wishlist</a>
+        <a href="/watchlist">Task 3: Watch Later</a>
+        <a href="/debug">Task 4: Debug</a>
+    </nav>
+    <div class="container">
+        <h2>Session 13 — CRUD using AJAX</h2>
+        <p class="subtitle">Fetch API · Sending JSON requests · Handling responses</p>
+
+        <div class="list-card">
+            <div class="song-info">
+                <strong>Task 1 — Songs Playlist</strong>
+                <span>Delete button per song, fetch() sends AJAX DELETE request</span>
+            </div>
+            <a href="/songs" class="btn-wishlist">Open →</a>
+        </div>
+
+        <div class="list-card">
+            <div class="song-info">
+                <strong>Task 2 — Flipkart-style Wishlist</strong>
+                <span>Remove product via AJAX, no page reload</span>
+            </div>
+            <a href="/products" class="btn-wishlist">Open →</a>
+        </div>
+
+        <div class="list-card">
+            <div class="song-info">
+                <strong>Task 3 — BookMyShow Watch Later</strong>
+                <span>AJAX delete + dynamic success message</span>
+            </div>
+            <a href="/watchlist" class="btn-wishlist">Open →</a>
+        </div>
+
+        <div class="list-card">
+            <div class="song-info">
+                <strong>Task 4 — Debug the Bug</strong>
+                <span>Broken vs Fixed DELETE behaviour, side by side</span>
+            </div>
+            <a href="/debug" class="btn-wishlist">Open →</a>
+        </div>
+    </div>
+</body>
+</html>

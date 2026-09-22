@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Session 14 — Django ORM: QuerySet Deep Dive</h2>
+<p class="text-muted">filter() · exclude() · annotate() · select_related() · Q() · Paginator</p>
+
+<div class="card p-4 mb-3">
+    <h5>Task 1 — filter()</h5>
+    <p class="mb-1">Chinese restaurants with rating &gt; 4.</p>
+    <p class="text-muted small mb-2">Terminal: <code>python manage.py task1_filter_restaurants</code></p>
+    <a href="{% url 'restaurants' %}" class="btn btn-sm btn-primary">View on web</a>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 2 — exclude()</h5>
+    <p class="mb-1">Users whose email does NOT contain 'gmail.com'.</p>
+    <p class="text-muted small mb-0">Terminal: <code>python manage.py task2_exclude_users</code></p>
+    <p class="text-muted small">(Or run in <code>python manage.py shell</code> — see README)</p>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 3 — annotate()</h5>
+    <p class="mb-1">Review count for each movie.</p>
+    <p class="text-muted small mb-2">Terminal: <code>python manage.py task3_annotate_reviews</code></p>
+    <a href="{% url 'movies' %}" class="btn btn-sm btn-primary">View on web</a>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 4 — select_related()</h5>
+    <p class="mb-1">All products with their category, fetched in a single query (JOIN).</p>
+    <p class="text-muted small mb-0">Terminal: <code>python manage.py task4_select_related_products</code></p>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 5 — Q() objects + Paginator</h5>
+    <p class="mb-1">Products in Electronics OR priced under ₹1000, paginated 5 per page.</p>
+    <p class="text-muted small mb-2">Terminal: <code>python manage.py task5_q_objects_paginate --page 1</code></p>
+    <a href="{% url 'products_paginated' %}" class="btn btn-sm btn-primary">View on web</a>
+</div>
+
+<div class="alert alert-warning">
+    First run <code>python manage.py seed_data</code> to populate sample data before trying any task.
+</div>
+{% endblock %}

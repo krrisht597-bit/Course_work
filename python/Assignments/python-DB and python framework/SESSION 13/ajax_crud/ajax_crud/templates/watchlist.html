@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Watch Later</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="brand">⚡ AJAX Lab</span>
+        <a href="/">Home</a>
+        <a href="/songs">Task 1: Songs</a>
+        <a href="/products">Task 2: Wishlist</a>
+        <a href="/watchlist">Task 3: Watch Later</a>
+        <a href="/debug">Task 4: Debug</a>
+    </nav>
+    <div class="container">
+        <h2>🎬 Watch Later</h2>
+        <p class="subtitle">Deleting a movie sends a JSON request via fetch() and shows a dynamic success message.</p>
+
+        <div id="movie-list">
+            {% for movie in movies %}
+            <div class="movie-card" id="movie-{{ movie.id }}">
+                <div class="movie-details">
+                    <strong>{{ movie.title }}</strong>
+                    <span>{{ movie.genre }}</span>
+                </div>
+                <button class="btn-remove" onclick="removeFromWatchLater({{ movie.id }}, this)">Remove</button>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div id="success-message" style="display:none; margin-top: 16px; background:#e6f7ec; color:#12a150; padding:12px 16px; border-radius:8px; font-size:14px;"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/watchlist.js') }}"></script>
+</body>
+</html>

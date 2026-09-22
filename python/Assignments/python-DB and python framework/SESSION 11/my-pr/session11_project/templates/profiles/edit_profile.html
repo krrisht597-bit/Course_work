@@ -1,0 +1,51 @@
+{% extends "profiles/base.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<h2>Edit Profile</h2>
+
+{# ------------------------------------------------------------------ #}
+{# TASK 4: Show the uploaded profile picture, or a default if missing #}
+{# ------------------------------------------------------------------ #}
+{% if profile.has_profile_pic %}
+  <img class="avatar" src="{{ profile.profile_pic.url }}" alt="{{ profile.display_name }}'s profile picture">
+{% else %}
+  <img class="avatar" src="{{ MEDIA_URL }}defaults/default_avatar.png" alt="Default profile picture">
+{% endif %}
+
+{# ------------------------------------------------------------------ #}
+{# TASK 3: Form to update display name, bio, and profile picture       #}
+{# TASK 5: Phone number field included, validated to be 10 digits     #}
+{# ------------------------------------------------------------------ #}
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <label for="{{ form.display_name.id_for_label }}">Display name</label>
+  {{ form.display_name }}
+  {% if form.display_name.errors %}
+    <ul class="errorlist">{% for e in form.display_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <label for="{{ form.bio.id_for_label }}">Bio</label>
+  {{ form.bio }}
+  {% if form.bio.errors %}
+    <ul class="errorlist">{% for e in form.bio.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <label for="{{ form.profile_pic.id_for_label }}">Profile picture</label>
+  {{ form.profile_pic }}
+  {% if form.profile_pic.errors %}
+    <ul class="errorlist">{% for e in form.profile_pic.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <label for="{{ form.phone_number.id_for_label }}">Phone number</label>
+  {{ form.phone_number }}
+  {% if form.phone_number.errors %}
+    <ul class="errorlist">
+      {% for e in form.phone_number.errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  <button type="submit">Save Changes</button>
+</form>
+{% endblock %}

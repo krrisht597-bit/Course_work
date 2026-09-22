@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Order #{{ order.id }} | Modern Jackets{% endblock %}
+{% block body_class %}inner-page{% endblock %}
+{% block header_class %}header--solid{% endblock %}
+
+{% block content %}
+   <section class="cart container">
+      <h1 class="section__title">Order #{{ order.id }}</h1>
+      <p class="about__text">
+         Status: <strong>{{ order.get_status_display }}</strong> &middot;
+         Payment: <strong>{{ order.get_payment_status_display }}</strong> &middot;
+         Placed on {{ order.created_at|date:"d M Y, H:i" }}
+      </p>
+      <p class="about__text">
+         Shipping to: {{ order.full_name }}, {{ order.address }}, {{ order.city }} - {{ order.pincode }}<br>
+         Contact: {{ order.email }} / {{ order.phone }}
+      </p>
+
+      <div class="cart__list">
+         {% for item in order.items.all %}
+         <article class="cart__item">
+            <div class="cart__info">
+               <h3 class="cart__name">{{ item.product_name }}</h3>
+               <p class="cart__meta">Qty: {{ item.quantity }} &times; ${{ item.price }}</p>
+            </div>
+            <p class="cart__subtotal">${{ item.subtotal }}</p>
+         </article>
+         {% endfor %}
+      </div>
+
+      <div class="cart__total">
+         <span>Total</span>
+         <span>${{ order.total }}</span>
+      </div>
+
+      <p class="about__text"><a href="{% url 'my_orders' %}">&larr; Back to my orders</a></p>
+   </section>
+{% endblock %}
