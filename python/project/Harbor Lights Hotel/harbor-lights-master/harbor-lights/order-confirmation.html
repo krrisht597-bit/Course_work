@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Order Confirmation - Harbor Lights</title>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+
+        body {
+            background: #f8f9fa;
+        }
+
+        .confirmation-box {
+
+            max-width: 800px;
+
+            margin: 80px auto;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 5px 25px rgba(0,0,0,0.1);
+
+        }
+
+        .success-icon {
+
+            font-size: 60px;
+
+            color: green;
+
+        }
+
+        .order-title {
+
+            color: #333;
+
+            margin-bottom: 30px;
+
+        }
+
+        .detail-row {
+
+            padding: 10px 0;
+
+            border-bottom:
+                1px solid #eee;
+
+        }
+
+        .detail-label {
+
+            font-weight: bold;
+
+        }
+
+        .food-item {
+
+            background: #f8f9fa;
+
+            padding: 15px;
+
+            margin-top: 10px;
+
+            border-radius: 5px;
+
+        }
+
+        .total {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+        }
+
+        .btn-home {
+
+            margin-top: 25px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+    <div class="confirmation-box text-center">
+
+
+        <!-- SUCCESS ICON -->
+
+        <div class="success-icon">
+
+            ✓
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h1 class="order-title">
+
+            Order Confirmed!
+
+        </h1>
+
+
+        <p>
+
+            Thank you for your order.
+            Your order has been successfully placed.
+
+        </p>
+
+
+        <!-- ORDER DETAILS -->
+
+        <div
+            id="order-details"
+            class="text-left mt-4">
+
+            <p class="text-center">
+
+                Loading order details...
+
+            </p>
+
+        </div>
+
+
+        <!-- HOME BUTTON -->
+
+        <a
+            href="index.html"
+            class="btn btn-primary btn-home">
+
+            Back to Home
+
+        </a>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+const API_BASE =
+    "http://127.0.0.1:8000/api";
+
+
+// ==================================================
+// LOAD ORDER
+// ==================================================
+
+async function loadOrder() {
+
+
+    const orderDetails =
+        document.getElementById(
+            "order-details"
+        );
+
+
+    // ==================================================
+    // GET ORDER ID FROM URL
+    // ==================================================
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const orderId =
+        params.get("id");
+
+
+    console.log(
+        "ORDER ID:",
+        orderId
+    );
+
+
+    // ==================================================
+    // CHECK ORDER ID
+    // ==================================================
+
+    if (!orderId) {
+
+        orderDetails.innerHTML = `
+
+            <div class="alert alert-danger">
+
+                Order ID not found.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+
+    try {
+
+
+        // ==================================================
+        // GET ORDER FROM DJANGO
+        // ==================================================
+
+        const response =
+            await fetch(
+                `${API_BASE}/orders/${encodeURIComponent(orderId)}/`
+            );
+
+
+        const order =
+            await response.json();
+
+
+        console.log(
+            "ORDER DETAILS:",
+            order
+        );
+
+
+        // ==================================================
+        // API ERROR
+        // ==================================================
+
+        if (!response.ok) {
+
+            throw new Error(
+
+                order.message ||
+                "Unable to load order"
+
+            );
+
+        }
+
+
+
+        // ==================================================
+        // FOOD ITEMS
+        // ==================================================
+
+        let itemsHTML = "";
+
+
+        if (
+            order.items &&
+            order.items.length > 0
+        ) {
+
+
+            order.items.forEach(
+                function(item) {
+
+
+                    const itemTotal =
+                        parseFloat(
+                            item.price
+                        ) *
+                        item.quantity;
+
+
+                    itemsHTML += `
+
+                        <div class="food-item">
+
+                            <div
+                                class="d-flex
+                                       justify-content-between">
+
+                                <strong>
+
+                                    ${item.food}
+
+                                </strong>
+
+
+                                <strong>
+
+                                    $${itemTotal.toFixed(2)}
+
+                                </strong>
+
+                            </div>
+
+
+                            <small>
+
+                                Quantity:
+                                ${item.quantity}
+
+                            </small>
+
+
+                            <br>
+
+
+                            <small>
+
+                                Price:
+                                $${item.price}
+
+                            </small>
+
+                        </div>
+
+                    `;
+
+                }
+            );
+
+
+        } else {
+
+
+            itemsHTML = `
+
+                <p class="text-muted">
+
+                    No food items found.
+
+                </p>
+
+            `;
+
+        }
+
+
+
+        // ==================================================
+        // DISPLAY ORDER
+        // ==================================================
+
+        orderDetails.innerHTML = `
+
+
+            <!-- ORDER ID -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Order ID:
+
+                </span>
+
+                ${order.id}
+
+            </div>
+
+
+
+            <!-- CUSTOMER NAME -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Customer Name:
+
+                </span>
+
+                ${order.customer_name}
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Email:
+
+                </span>
+
+                ${order.customer_email}
+
+            </div>
+
+
+
+            <!-- PHONE -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Phone:
+
+                </span>
+
+                ${order.customer_phone}
+
+            </div>
+
+
+
+            <!-- BOOKING ID -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Booking ID:
+
+                </span>
+
+                ${order.booking_id || "Not provided"}
+
+            </div>
+
+
+
+            <!-- ROOM NUMBER -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Room Number:
+
+                </span>
+
+                ${order.room_number || "Not provided"}
+
+            </div>
+
+
+
+            <!-- FOOD ITEMS -->
+
+            <h5 class="mt-4 mb-3">
+
+                Food Items
+
+            </h5>
+
+
+            ${itemsHTML}
+
+
+
+            <!-- PAYMENT METHOD -->
+
+            <div class="detail-row mt-3">
+
+                <span class="detail-label">
+
+                    Payment Method:
+
+                </span>
+
+                ${order.payment_method}
+
+            </div>
+
+
+
+            <!-- PAYMENT STATUS -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Payment Status:
+
+                </span>
+
+                <span class="text-success">
+
+                    ${order.payment_status}
+
+                </span>
+
+            </div>
+
+
+
+            <!-- ORDER STATUS -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Order Status:
+
+                </span>
+
+                <span class="text-success">
+
+                    ${order.order_status}
+
+                </span>
+
+            </div>
+
+
+
+            <!-- CREATED DATE -->
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+
+                    Order Date:
+
+                </span>
+
+                ${new Date(
+                    order.created_at
+                ).toLocaleString()}
+
+            </div>
+
+
+
+            <!-- TOTAL -->
+
+            <div class="text-right mt-4">
+
+                <span class="total">
+
+                    Total:
+                    $${parseFloat(
+                        order.total
+                    ).toFixed(2)}
+
+                </span>
+
+            </div>
+
+        `;
+
+
+    } catch (error) {
+
+
+        console.error(
+            "Order Error:",
+            error
+        );
+
+
+        orderDetails.innerHTML = `
+
+            <div class="alert alert-danger">
+
+                <strong>
+                    Unable to load order details.
+                </strong>
+
+                <br><br>
+
+                ${error.message}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+// ==================================================
+// START
+// ==================================================
+
+loadOrder();
+
+
+</script>
+
+
+</body>
+
+</html>

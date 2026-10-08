@@ -1,0 +1,34 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Session 16 — Django Integrations</h2>
+<p class="text-muted">Google Login · Mailgun emails · Twilio OTP via SMS</p>
+
+<div class="card p-4 mb-3">
+    <h5>Task 1 — Google Login</h5>
+    {% if user.is_authenticated %}
+        <p class="mb-1">Welcome back, <strong>{{ user.first_name|default:user.username }} {{ user.last_name }}</strong> 👋</p>
+        <p class="text-muted mb-0">Email: {{ user.email|default:"—" }}</p>
+    {% else %}
+        <p class="mb-2">Sign in with your Google account:</p>
+        <a href="{% url 'social:begin' 'google-oauth2' %}" class="btn btn-google">
+            <img src="https://www.google.com/favicon.ico" width="16" class="me-1"> Sign in with Google
+        </a>
+        <p class="text-muted small mt-2 mb-0">
+            (Needs real Google OAuth credentials in <code>.env</code> — see README.
+            You can also <a href="{% url 'register' %}">register normally</a> to test Task 2.)
+        </p>
+    {% endif %}
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 2 — Mailgun welcome email</h5>
+    <p class="mb-2">Register a new account and a welcome email is sent via the Mailgun API.</p>
+    <a href="{% url 'register' %}" class="btn btn-sm btn-primary">Register</a>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 3 & 4 — OTP via Twilio SMS</h5>
+    <p class="mb-2">Enter a phone number, get a 6-digit OTP via SMS, then verify it.</p>
+    <a href="{% url 'send_otp' %}" class="btn btn-sm btn-primary">Send OTP</a>
+</div>
+{% endblock %}

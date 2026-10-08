@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #login-message {
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-box">
+        <h2>Create Account</h2>
+        <form id="register-form">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email (optional)">
+            <input type="password" id="password" placeholder="Password (min 6 characters)" minlength="6" required>
+            <button type="submit" id="register-button">Register</button>
+        </form>
+        <p id="register-message" style="margin-top:15px;text-align:center;"></p>
+        <p style="text-align:center;font-size:14px;">Already have an account? <a id="login-link" href="login.html">Login</a></p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        const nextPage = new URLSearchParams(window.location.search).get("next") || "index.html";
+        document.getElementById("login-link").href = "login.html?next=" + encodeURIComponent(nextPage);
+
+        document.getElementById("register-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const button = document.getElementById("register-button");
+            const message = document.getElementById("register-message");
+
+            button.disabled = true;
+            button.textContent = "Creating account...";
+            message.textContent = "";
+
+            try {
+                const username = document.getElementById("username").value.trim();
+                const password = document.getElementById("password").value;
+
+                const result = await apiFetch("/register/", {
+                    method: "POST",
+                    auth: false,
+                    body: {
+                        username: username,
+                        email: document.getElementById("email").value.trim(),
+                        password: password
+                    }
+                });
+
+                if (!result.ok) {
+                    throw new Error(errorMessage(result.status, result.data));
+                }
+
+                // log the new user in straight away
+                const login = await apiFetch("/login/", {
+                    method: "POST", auth: false,
+                    body: { username: username, password: password }
+                });
+
+                if (login.ok) {
+                    saveTokens(login.data);
+                    message.textContent = "Account created! Redirecting...";
+                    message.style.color = "green";
+                    setTimeout(function () { window.location.href = nextPage; }, 800);
+                } else {
+                    message.textContent = "Account created. Please login.";
+                    message.style.color = "green";
+                    setTimeout(function () { window.location.href = "login.html"; }, 1000);
+                }
+            } catch (error) {
+                message.textContent = error.message;
+                message.style.color = "red";
+                button.disabled = false;
+                button.textContent = "Register";
+            }
+        });
+    </script>
+</body>
+</html>

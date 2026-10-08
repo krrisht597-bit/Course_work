@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Hotel Admin Dashboard - Harbor Lights</title>
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+
+        body {
+            background: #f5f5f5;
+        }
+
+        .dashboard {
+            padding: 40px 0;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .table th {
+            background: #343a40;
+            color: white;
+        }
+
+        .section-title {
+            margin-bottom: 5px;
+        }
+
+        .room-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container dashboard">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="mb-4">
+
+        <h2>
+            Hotel Admin Dashboard
+        </h2>
+
+        <p class="text-muted">
+            Manage Rooms, Food, Bookings and Orders
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ROOM MANAGEMENT
+    ====================================================== -->
+
+    <div class="card p-4 mb-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+
+                <h4 class="section-title">
+                    Room Management
+                </h4>
+
+                <small class="text-muted">
+                    Add, update and delete hotel rooms
+                </small>
+
+            </div>
+
+            <button
+                class="btn btn-primary"
+                data-toggle="modal"
+                data-target="#roomModal"
+                onclick="prepareAddRoom()">
+
+                Add Room
+
+            </button>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Room No.</th>
+                        <th>Type</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                        <th>Available</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="rooms-table">
+
+                    <tr>
+                        <td colspan="6"
+                            class="text-center">
+                            Loading rooms...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         FOOD MANAGEMENT
+    ====================================================== -->
+
+    <div class="card p-4 mb-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+
+                <h4 class="section-title">
+                    Food Management
+                </h4>
+
+                <small class="text-muted">
+                    Add, update and delete food items
+                </small>
+
+            </div>
+
+
+            <button
+                class="btn btn-primary"
+                data-toggle="modal"
+                data-target="#foodModal"
+                onclick="prepareAddFood()">
+
+                Add Food
+
+            </button>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                        <th>Image</th>
+                        <th>Available</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="foods-table">
+
+                    <tr>
+                        <td colspan="6"
+                            class="text-center">
+                            Loading food...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         BOOKING MANAGEMENT
+    ====================================================== -->
+
+    <div class="card p-4 mb-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+
+                <h4 class="section-title">
+                    Booking Management
+                </h4>
+
+                <small class="text-muted">
+                    Manage hotel bookings
+                </small>
+
+            </div>
+
+
+            <button
+                class="btn btn-primary"
+                onclick="loadBookings()">
+
+                Refresh Bookings
+
+            </button>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Guest</th>
+                        <th>Email</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Guests</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="bookings-table">
+
+                    <tr>
+                        <td colspan="8"
+                            class="text-center">
+                            Loading bookings...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ORDER MANAGEMENT
+    ====================================================== -->
+
+    <div class="card p-4 mb-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+
+                <h4 class="section-title">
+                    Order Management
+                </h4>
+
+                <small class="text-muted">
+                    Manage customer food orders
+                </small>
+
+            </div>
+
+
+            <button
+                class="btn btn-primary"
+                onclick="loadOrders()">
+
+                Refresh Orders
+
+            </button>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Room</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="orders-table">
+
+                    <tr>
+                        <td colspan="8"
+                            class="text-center">
+                            Loading orders...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     ROOM MODAL
+====================================================== -->
+
+<div class="modal fade"
+     id="roomModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title"
+                    id="roomModalTitle">
+
+                    Add Room
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="close"
+                    data-dismiss="modal">
+
+                    <span>&times;</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <form id="room-form">
+
+                    <input type="hidden"
+                           id="room_id">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Room Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="room_number"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Room Type
+                        </label>
+
+                        <input
+                            type="text"
+                            id="room_type"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Price
+                        </label>
+
+                        <input
+                            type="number"
+                            id="room_price"
+                            class="form-control"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            id="room_description"
+                            class="form-control"
+                            rows="3"></textarea>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Image File Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="room_image"
+                            class="form-control"
+                            placeholder="room-1.jpg">
+
+                    </div>
+
+
+                    <div class="form-check mb-3">
+
+                        <input
+                            type="checkbox"
+                            id="room_available"
+                            class="form-check-input"
+                            checked>
+
+                        <label
+                            class="form-check-label">
+
+                            Room Available
+
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-block"
+                        id="room-submit-button">
+
+                        Add Room
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOD MODAL
+====================================================== -->
+
+<div class="modal fade"
+     id="foodModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+                <h5 class="modal-title"
+                    id="foodModalTitle">
+
+                    Add Food
+
+                </h5>
+
+
+                <button
+                    type="button"
+                    class="close"
+                    data-dismiss="modal">
+
+                    <span>&times;</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <form id="food-form">
+
+                    <input type="hidden"
+                           id="food_id">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Food Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="food_name"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Price
+                        </label>
+
+                        <input
+                            type="number"
+                            id="food_price"
+                            class="form-control"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            id="food_description"
+                            class="form-control"
+                            rows="3"></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Image File Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="food_image"
+                            class="form-control"
+                            placeholder="menu-1.jpg">
+
+                    </div>
+
+
+                    <div class="form-check mb-3">
+
+                        <input
+                            type="checkbox"
+                            id="food_available"
+                            class="form-check-input"
+                            checked>
+
+                        <label
+                            class="form-check-label">
+
+                            Food Available
+
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-block"
+                        id="food-submit-button">
+
+                        Add Food
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT LIBRARIES
+====================================================== -->
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js">
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<script>
+
+const API_BASE =
+    "http://127.0.0.1:8000/api";
+
+
+
+/* =====================================================
+   ROOMS
+===================================================== */
+
+async function loadRooms() {
+
+    const table =
+        document.getElementById("rooms-table");
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_BASE}/rooms/`,
+                {
+                    method: "GET"
+                }
+            );
+
+        const rooms =
+            await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                "Unable to load rooms"
+            );
+        }
+
+        table.innerHTML = "";
+
+        if (rooms.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6"
+                        class="text-center">
+                        No rooms found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        rooms.forEach(room => {
+
+            table.innerHTML += `
+                <tr>
+
+                    <td>
+                        ${room.room_number}
+                    </td>
+
+                    <td>
+                        ${room.room_type}
+                    </td>
+
+                    <td>
+                        ₹${room.price}
+                    </td>
+
+                    <td>
+                        ${room.description || "N/A"}
+                    </td>
+
+                    <td>
+                        ${
+                            room.is_available
+                            ? "Available"
+                            : "Unavailable"
+                        }
+                    </td>
+
+                    <td>
+                        <div class="room-actions">
+
+                            <button
+                                onclick="editRoom('${room.id}')"
+                                class="btn btn-sm btn-primary">
+                                Edit
+                            </button>
+
+                            <button
+                                onclick="deleteRoom('${room.id}')"
+                                class="btn btn-sm btn-danger">
+                                Delete
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+            `;
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Room Load Error:",
+            error
+        );
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6"
+                    class="text-center text-danger">
+                    Unable to load rooms.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+function prepareAddRoom() {
+
+    document
+        .getElementById("room-form")
+        .reset();
+
+    document
+        .getElementById("room_id")
+        .value = "";
+
+    document
+        .getElementById("room_available")
+        .checked = true;
+
+    document
+        .getElementById("roomModalTitle")
+        .textContent = "Add Room";
+
+    document
+        .getElementById("room-submit-button")
+        .textContent = "Add Room";
+}
+
+
+document
+    .getElementById("room-form")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const roomId =
+                document
+                    .getElementById("room_id")
+                    .value;
+
+            const roomData = {
+
+                room_number:
+                    document
+                        .getElementById("room_number")
+                        .value
+                        .trim(),
+
+                room_type:
+                    document
+                        .getElementById("room_type")
+                        .value
+                        .trim(),
+
+                price:
+                    document
+                        .getElementById("room_price")
+                        .value,
+
+                description:
+                    document
+                        .getElementById("room_description")
+                        .value
+                        .trim(),
+
+                image:
+                    document
+                        .getElementById("room_image")
+                        .value
+                        .trim(),
+
+                is_available:
+                    document
+                        .getElementById("room_available")
+                        .checked
+            };
+
+            const isEdit =
+                roomId !== "";
+
+            try {
+
+                const token =
+                    localStorage.getItem(
+                        "access_token"
+                    );
+
+                if (!token) {
+
+                    alert(
+                        "Please login first."
+                    );
+
+                    return;
+                }
+
+                const response =
+                    await fetch(
+
+                        isEdit
+                        ? `${API_BASE}/rooms/${roomId}/`
+                        : `${API_BASE}/rooms/`,
+
+                        {
+
+                            method:
+                                isEdit
+                                ? "PUT"
+                                : "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "Authorization":
+                                    `Bearer ${token}`
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    roomData
+                                )
+                        }
+                    );
+
+                const result =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.message ||
+                        JSON.stringify(result) ||
+                        "Room operation failed"
+                    );
+                }
+
+                alert(
+                    isEdit
+                    ? "Room updated successfully"
+                    : "Room added successfully"
+                );
+
+                $("#roomModal").modal("hide");
+
+                document
+                    .getElementById("room-form")
+                    .reset();
+
+                loadRooms();
+
+            } catch (error) {
+
+                console.error(
+                    "Room Save Error:",
+                    error
+                );
+
+                alert(
+                    error.message
+                );
+            }
+        }
+    );
+
+
+async function editRoom(roomId) {
+
+    try {
+
+        const token =
+            localStorage.getItem(
+                "access_token"
+            );
+
+        if (!token) {
+
+            alert(
+                "Please login first."
+            );
+
+            return;
+        }
+
+        const response =
+            await fetch(
+                `${API_BASE}/rooms/${roomId}/`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Authorization":
+                            `Bearer ${token}`
+                    }
+                }
+            );
+
+        const room =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                room.message ||
+                "Unable to load room"
+            );
+        }
+
+        document
+            .getElementById("room_id")
+            .value = room.id;
+
+        document
+            .getElementById("room_number")
+            .value = room.room_number || "";
+
+        document
+            .getElementById("room_type")
+            .value = room.room_type || "";
+
+        document
+            .getElementById("room_price")
+            .value = room.price || "";
+
+        document
+            .getElementById("room_description")
+            .value = room.description || "";
+
+        document
+            .getElementById("room_image")
+            .value = room.image || "";
+
+        document
+            .getElementById("room_available")
+            .checked = room.is_available;
+
+        document
+            .getElementById("roomModalTitle")
+            .textContent = "Update Room";
+
+        document
+            .getElementById("room-submit-button")
+            .textContent = "Update Room";
+
+        $("#roomModal").modal("show");
+
+    } catch (error) {
+
+        console.error(
+            "Edit Room Error:",
+            error
+        );
+
+        alert(
+            error.message
+        );
+    }
+}
+
+
+async function deleteRoom(roomId) {
+
+    if (
+        !confirm(
+            "Are you sure you want to delete this room?"
+        )
+    ) {
+        return;
+    }
+
+    try {
+
+        const token =
+            localStorage.getItem(
+                "access_token"
+            );
+
+        if (!token) {
+
+            alert(
+                "Please login first."
+            );
+
+            return;
+        }
+
+        const response =
+            await fetch(
+                `${API_BASE}/rooms/${roomId}/`,
+                {
+                    method: "DELETE",
+
+                    headers: {
+                        "Authorization":
+                            `Bearer ${token}`
+                    }
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                "Unable to delete room"
+            );
+        }
+
+        alert(
+            "Room deleted successfully"
+        );
+
+        loadRooms();
+
+    } catch (error) {
+
+        console.error(
+            "Room Delete Error:",
+            error
+        );
+
+        alert(
+            error.message
+        );
+    }
+}
+
+
+/* =====================================================
+   FOOD
+===================================================== */
+
+async function loadFoods() {
+
+    const table =
+        document.getElementById("foods-table");
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_BASE}/foods/`,
+                {
+                    method: "GET"
+                }
+            );
+
+        const foods =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load food"
+            );
+
+        }
+
+
+
+
+        table.innerHTML = "";
+
+
+        if (foods.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6"
+                        class="text-center">
+
+                        No food items found.
+
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        foods.forEach(function(food) {
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>
+                        ${food.name}
+                    </td>
+
+                    <td>
+                        $${food.price}
+                    </td>
+
+                    <td>
+                        ${food.description || "N/A"}
+                    </td>
+
+                    <td>
+                        ${food.image || "N/A"}
+                    </td>
+
+                    <td>
+
+                        ${
+                            food.is_available
+
+                            ?
+
+                            '<span class="text-success">Available</span>'
+
+                            :
+
+                            '<span class="text-danger">Unavailable</span>'
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-sm btn-warning mr-1"
+                            onclick='editFood(${JSON.stringify(food)})'>
+
+                            Edit
+
+                        </button>
+
+
+                        <button
+                            class="btn btn-sm btn-danger"
+                            onclick="deleteFood('${food.id}')">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Food Error:",
+            error
+        );
+
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6"
+                    class="text-center text-danger">
+
+                    Unable to load food.
+
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+
+function prepareAddFood() {
+
+    document
+        .getElementById("food-form")
+        .reset();
+
+
+    document
+        .getElementById("food_id")
+        .value = "";
+
+
+    document
+        .getElementById("food_available")
+        .checked = true;
+
+
+    document
+        .getElementById("foodModalTitle")
+        .textContent = "Add Food";
+
+
+    document
+        .getElementById("food-submit-button")
+        .textContent = "Add Food";
+
+}
+
+
+
+document
+    .getElementById("food-form")
+    .addEventListener(
+        "submit",
+        
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const foodId =
+                document
+                    .getElementById("food_id")
+                    .value;
+
+
+            const foodData = {
+
+                name:
+                    document
+                        .getElementById("food_name")
+                        .value
+                        .trim(),
+
+                price:
+                    document
+                        .getElementById("food_price")
+                        .value,
+
+                description:
+                    document
+                        .getElementById("food_description")
+                        .value
+                        .trim(),
+
+                image:
+                    document
+                        .getElementById("food_image")
+                        .value
+                        .trim(),
+
+                is_available:
+                    document
+                        .getElementById("food_available")
+                        .checked
+
+            };
+
+
+            const isEdit =
+                foodId !== "";
+
+
+            try {
+
+                const token =
+                    localStorage.getItem(
+                        "access_token"
+                    );
+
+                if (!token) {
+
+                    alert(
+                        "Please login first."
+                    );
+
+                    return;
+                }
+
+                const response =
+                    await fetch(
+
+                        isEdit
+                        ? `${API_BASE}/foods/${foodId}/`
+                        : `${API_BASE}/foods/`,
+
+                        {
+
+                            method:
+                                isEdit
+                                ? "PUT"
+                                : "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "Authorization":
+                                    `Bearer ${token}`
+
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    foodData
+                                )
+
+                        }
+
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        JSON.stringify(result)
+                    );
+
+                }
+
+
+                alert(
+
+                    isEdit
+                    ? "Food updated successfully."
+                    : "Food added successfully."
+
+                );
+
+
+                $("#foodModal").modal("hide");
+
+
+                loadFoods();
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(error.message);
+
+            }
+
+        }
+
+    );
+
+
+
+function editFood(food) {
+
+    document
+        .getElementById("food_id")
+        .value = food.id;
+
+
+    document
+        .getElementById("food_name")
+        .value = food.name;
+
+
+    document
+        .getElementById("food_price")
+        .value = food.price;
+
+
+    document
+        .getElementById("food_description")
+        .value =
+            food.description || "";
+
+
+    document
+        .getElementById("food_image")
+        .value =
+            food.image || "";
+
+
+    document
+        .getElementById("food_available")
+        .checked =
+            food.is_available;
+
+
+    document
+        .getElementById("foodModalTitle")
+        .textContent =
+            "Update Food";
+
+
+    document
+        .getElementById("food-submit-button")
+        .textContent =
+            "Update Food";
+
+
+    $("#foodModal").modal("show");
+
+}
+
+
+
+async function deleteFood(foodId) {
+
+    if (!confirm(
+        "Are you sure you want to delete this food item?"
+    )) {
+        return;
+    }
+
+
+    try {
+
+        const token =
+            localStorage.getItem(
+                "access_token"
+            );
+
+        if (!token) {
+
+            alert(
+                "Please login first."
+            );
+
+            return;
+        }
+
+        const response =
+            await fetch(
+                `${API_BASE}/foods/${foodId}/`,
+                {
+                    method: "DELETE",
+
+                    headers: {
+                        "Authorization":
+                            `Bearer ${token}`
+                    }
+                }
+            );
+
+
+        if (!response.ok) {
+
+            let result = {};
+
+            try {
+                result =
+                    await response.json();
+            } catch (e) {}
+
+            throw new Error(
+                result.message ||
+                "Delete failed"
+            );
+
+        }
+
+
+        alert(
+            "Food deleted successfully."
+        );
+
+
+        loadFoods();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(error.message);
+
+    }
+
+}
+
+
+
+/* =====================================================
+   BOOKINGS
+===================================================== */
+async function loadBookings() {
+
+    const table =
+        document.getElementById(
+            "bookings-table"
+        );
+
+    try {
+
+        const token =
+            localStorage.getItem("access_token");
+
+        const response =
+            await fetch(
+                `${API_BASE}/bookings/`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+        const bookings =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load bookings"
+            );
+
+        }
+
+        
+
+
+        table.innerHTML = "";
+
+
+        if (bookings.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8"
+                        class="text-center">
+
+                        No bookings found.
+
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        bookings.forEach(function(booking) {
+
+
+            let roomText = "N/A";
+
+
+            if (booking.room) {
+
+                roomText =
+                    `${booking.room.room_type}
+                    - Room
+                    ${booking.room.room_number}`;
+
+            }
+
+
+            let actionHTML;
+
+
+            if (
+                booking.status ===
+                "Cancelled"
+            ) {
+
+                actionHTML = `
+                    <span class="text-muted">
+                        No action
+                    </span>
+                `;
+
+            } else {
+
+                actionHTML = `
+
+                    <button
+                        class="btn btn-sm btn-danger mr-1"
+                        onclick="cancelBooking('${booking.id}')">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        class="btn btn-sm btn-dark"
+                        onclick="deleteBooking('${booking.id}')">
+
+                        Delete
+
+                    </button>
+
+                `;
+
+            }
+
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>
+                        ${booking.guest_name}
+                    </td>
+
+                    <td>
+                        ${booking.guest_email}
+                    </td>
+
+                    <td>
+                        ${roomText}
+                    </td>
+
+                    <td>
+                        ${booking.check_in}
+                    </td>
+
+                    <td>
+                        ${booking.check_out}
+                    </td>
+
+                    <td>
+                        ${booking.guests}
+                    </td>
+
+                    <td>
+
+                        ${
+                            booking.status ===
+                            "Cancelled"
+
+                            ?
+
+                            `<span class="text-danger">
+                                Cancelled
+                            </span>`
+
+                            :
+
+                            `<span class="text-success">
+                                ${booking.status}
+                            </span>`
+                        }
+
+                    </td>
+
+                    <td>
+                        ${actionHTML}
+                    </td>
+
+                </tr>
+
+            `;
+
+        });
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8"
+                    class="text-center text-danger">
+
+                    Unable to load bookings.
+
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+
+async function cancelBooking(
+    bookingId
+) {
+
+    if (!confirm(
+        "Are you sure you want to cancel this booking?"
+    )) {
+        return;
+    }
+
+    try {
+
+        const token =
+            localStorage.getItem("access_token");
+
+        if (!token) {
+            alert("Please login first.");
+            return;
+        }
+
+        console.log("Booking ID:", bookingId);
+        console.log("Token exists:", !!token);
+
+        const response =
+            await fetch(
+                `${API_BASE}/bookings/${bookingId}/cancel/`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+        console.log(
+            "Cancel Status:",
+            response.status
+        );
+
+        const result =
+            await response.json();
+
+        console.log(
+            "Cancel Response:",
+            result
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                result.message ||
+                JSON.stringify(result) ||
+                "Cancel failed"
+            );
+        }
+
+        alert(
+            "Booking cancelled successfully!"
+        );
+
+        loadBookings();
+
+    } catch (error) {
+
+        console.error(
+            "Cancel Booking Error:",
+            error
+        );
+
+        alert(error.message);
+
+    }
+}
+
+
+
+async function deleteBooking(bookingId) {
+
+    if (!confirm(
+        "Are you sure you want to delete this booking?"
+    )) {
+        return;
+    }
+
+    try {
+
+        const token =
+            localStorage.getItem("access_token");
+
+        if (!token) {
+            alert("Please login first.");
+            return;
+        }
+
+        const response =
+            await fetch(
+                `${API_BASE}/bookings/${bookingId}/`,
+                {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+        if (!response.ok) {
+
+            let result = {};
+
+            try {
+                result =
+                    await response.json();
+            } catch (e) {}
+
+            throw new Error(
+                result.message ||
+                "Delete failed"
+            );
+        }
+
+        alert(
+            "Booking deleted successfully."
+        );
+
+        loadBookings();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(error.message);
+
+    }
+}
+
+
+
+/* =====================================================
+   ORDERS
+===================================================== */
+
+async function loadOrders() {
+
+    const table =
+        document.getElementById(
+            "orders-table"
+        );
+
+    try {
+
+        const token =
+            localStorage.getItem("access_token");
+
+        const response =
+            await fetch(
+                `${API_BASE}/orders/`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+        const orders =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load orders"
+            );
+
+        }
+
+        
+
+        table.innerHTML = "";
+
+
+        if (orders.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8"
+                        class="text-center">
+
+                        No orders found.
+
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        orders.forEach(function(order) {
+
+
+            table.innerHTML += `
+
+                <tr>
+
+                    <td>
+                        <small>
+                            ${order.id}
+                        </small>
+                    </td>
+
+
+                    <td>
+
+                        ${order.customer_name}
+
+                        <br>
+
+                        <small>
+                            ${order.customer_email}
+                        </small>
+
+                    </td>
+
+
+                    <td>
+                        ${order.customer_phone}
+                    </td>
+
+
+                    <td>
+                        ${order.room_number || "N/A"}
+                    </td>
+
+
+                    <td>
+                        $${order.total}
+                    </td>
+
+
+                    <td>
+                        ${order.payment_status}
+                    </td>
+
+
+                    <td>
+
+                        <select
+                            class="form-control"
+                            onchange="
+                                updateOrderStatus(
+                                    '${order.id}',
+                                    this.value
+                                )
+                            ">
+
+                            <option
+                                value="Pending"
+                                ${
+                                    order.order_status ===
+                                    "Pending"
+                                    ? "selected"
+                                    : ""
+                                }>
+
+                                Pending
+
+                            </option>
+
+
+                            <option
+                                value="Confirmed"
+                                ${
+                                    order.order_status ===
+                                    "Confirmed"
+                                    ? "selected"
+                                    : ""
+                                }>
+
+                                Confirmed
+
+                            </option>
+
+
+                            <option
+                                value="Completed"
+                                ${
+                                    order.order_status ===
+                                    "Completed"
+                                    ? "selected"
+                                    : ""
+                                }>
+
+                                Completed
+
+                            </option>
+
+
+                            <option
+                                value="Cancelled"
+                                ${
+                                    order.order_status ===
+                                    "Cancelled"
+                                    ? "selected"
+                                    : ""
+                                }>
+
+                                Cancelled
+
+                            </option>
+
+                        </select>
+
+                    </td>
+
+
+                    <td>
+
+                        <button
+                            class="btn btn-sm btn-danger"
+                            onclick="
+                                deleteOrder(
+                                    '${order.id}'
+                                )
+                            ">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        });
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8"
+                    class="text-center text-danger">
+
+                    Unable to load orders.
+
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+
+
+async function updateOrderStatus(
+    orderId,
+    status
+) {
+
+    try {
+
+        const token =
+            localStorage.getItem("access_token");
+
+        const response =
+            await fetch(
+                `${API_BASE}/orders/${orderId}/`,
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+
+                    body: JSON.stringify({
+                        order_status: status
+                    })
+                }
+            );
+
+
+
+        const result =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                "Update failed"
+            );
+
+        }
+
+
+        alert(
+            "Order status updated successfully."
+        );
+
+
+        loadOrders();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(error.message);
+
+    }
+
+}
+
+
+
+async function deleteOrder(orderId) {
+
+    if (!confirm(
+        "Are you sure you want to delete this order?"
+    )) {
+        return;
+    }
+
+    try {
+
+        // JWT token
+        const token = localStorage.getItem("access_token");
+
+        const response = await fetch(
+            `${API_BASE}/orders/${orderId}/`,
+            {
+                method: "DELETE",
+
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+
+            let result = {};
+
+            try {
+                result = await response.json();
+            } catch (e) {}
+
+            throw new Error(
+                result.message ||
+                "Delete failed"
+            );
+        }
+
+        alert("Order deleted successfully!");
+
+        loadOrders();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+}
+
+
+
+/* =====================================================
+   LOAD EVERYTHING
+===================================================== */
+
+loadRooms();
+
+loadFoods();
+
+loadBookings();
+
+loadOrders();
+
+
+</script>
+
+
+</body>
+
+</html>

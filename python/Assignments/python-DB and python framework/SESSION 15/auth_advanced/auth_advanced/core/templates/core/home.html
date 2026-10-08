@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Session 15 — Django Authentication (Advanced)</h2>
+<p class="text-muted">login_required · role-based permissions · groups · restricted admin pages</p>
+
+<div class="card p-4 mb-3">
+    <h5>Task 1 — My Orders (login required)</h5>
+    <p class="mb-2">Only logged-in users can view <code>@login_required</code>.</p>
+    <a href="{% url 'my_orders' %}" class="btn btn-sm btn-primary">Open My Orders</a>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 2 — Post Product (Seller only)</h5>
+    <p class="mb-2">Restricted via the <code>can_post_product</code> permission, held only by the Seller group.</p>
+    <a href="{% url 'post_product' %}" class="btn btn-sm btn-primary">Open Post Product</a>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 3 — MovieCritic vs MovieFan (Django Admin)</h5>
+    <p class="mb-2">Go to <a href="/admin/core/review/">/admin/core/review/</a> logged in as <code>critic_neha</code> (can add/edit)
+    vs <code>fan_priya</code> (view only, no Add/Edit buttons).</p>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 4 — Role-based dashboard</h5>
+    <p class="mb-2">After login you're redirected here automatically. Seller → product dashboard, Buyer → order history.</p>
+    <a href="{% url 'dashboard' %}" class="btn btn-sm btn-primary">Go to Dashboard</a>
+</div>
+
+<div class="card p-4 mb-3">
+    <h5>Task 5 — Playlist admin (Admin group only)</h5>
+    <p class="mb-2">Visit <a href="/admin/core/playlist/">/admin/core/playlist/</a> as <code>admin_vikram</code> (allowed)
+    vs any other staff user (permission denied).</p>
+</div>
+{% endblock %}

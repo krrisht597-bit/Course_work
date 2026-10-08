@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Checkout - Harbor Lights</title>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+
+        body {
+            background: #f8f9fa;
+        }
+
+        .checkout-box {
+            max-width: 900px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .checkout-title {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        #payment-message {
+            margin-top: 20px;
+        }
+
+        .booking-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .booking-details {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .loading {
+            color: #777;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+    <div class="checkout-box">
+
+        <h2 class="text-center checkout-title">
+            Checkout
+        </h2>
+
+
+        <!-- ============================= -->
+        <!-- LOGIN / AUTH MESSAGE -->
+        <!-- ============================= -->
+
+        <div id="auth-message"></div>
+
+
+        <form id="checkout-form">
+
+
+            <!-- ============================= -->
+            <!-- YOUR BOOKING -->
+            <!-- ============================= -->
+
+            <div class="booking-box">
+
+                <h4>
+                    Your Booking
+                </h4>
+
+                <p class="text-muted">
+                    Select the booking you want to use for this order.
+                </p>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Select Booking
+                    </label>
+
+                    <select
+                        id="booking-select"
+                        class="form-control"
+                        required>
+
+                        <option value="">
+                            Loading bookings...
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BOOKING DETAILS -->
+
+                <div
+                    id="booking-details"
+                    class="booking-details">
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Guest Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="customer_name"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="customer_email"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Room Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="room_number"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Guests
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="guests"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Check In
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="check_in"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Check Out
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="check_out"
+                                    class="form-control"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- PHONE -->
+            <!-- ============================= -->
+
+            <div class="form-group">
+
+                <label>
+                    Phone
+                </label>
+
+                <input
+                    type="text"
+                    id="customer_phone"
+                    class="form-control"
+                    placeholder="Enter phone number"
+                    required>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- ORDER -->
+            <!-- ============================= -->
+
+            <h4 class="mt-4">
+                Your Order
+            </h4>
+
+
+            <div id="order-items">
+
+                Loading cart...
+
+            </div>
+
+
+            <div class="text-right mt-4">
+
+                <span class="total">
+
+                    Total: $
+
+                    <span id="order-total">
+                        0.00
+                    </span>
+
+                </span>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- PAYMENT -->
+            <!-- ============================= -->
+
+            <h4 class="mt-4">
+                Payment
+            </h4>
+
+
+            <div class="form-check">
+
+                <input
+                    class="form-check-input"
+                    type="radio"
+                    name="payment"
+                    id="dummy-payment"
+                    checked>
+
+
+                <label
+                    class="form-check-label"
+                    for="dummy-payment">
+
+                    Dummy Payment
+
+                </label>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- PAY BUTTON -->
+            <!-- ============================= -->
+
+            <button
+                type="submit"
+                id="pay-button"
+                class="btn btn-primary btn-block mt-4">
+
+                Pay Now
+
+            </button>
+
+
+        </form>
+
+
+        <!-- MESSAGE -->
+
+        <div id="payment-message"></div>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+// ======================================
+// API
+// ======================================
+
+const API_BASE =
+    "http://127.0.0.1:8000/api";
+
+
+// ======================================
+// TOKEN
+// ======================================
+
+const token =
+    localStorage.getItem("access_token");
+
+
+// ======================================
+// CART
+// ======================================
+
+let cart =
+    JSON.parse(
+        localStorage.getItem("cart")
+    ) || [];
+
+
+// ======================================
+// TOTAL
+// ======================================
+
+let total = 0;
+
+
+// ======================================
+// SELECTED BOOKING
+// ======================================
+
+let selectedBooking = null;
+
+
+
+// ======================================
+// CHECK LOGIN
+// ======================================
+
+function checkLogin() {
+
+    const authMessage =
+        document.getElementById(
+            "auth-message"
+        );
+
+
+    if (!token) {
+
+        authMessage.innerHTML = `
+
+            <div class="alert alert-danger">
+
+                <strong>
+                    Please login first.
+                </strong>
+
+                <br>
+
+                You must login before checkout.
+
+            </div>
+
+        `;
+
+
+        document.getElementById(
+            "pay-button"
+        ).disabled = true;
+
+
+        document.getElementById(
+            "booking-select"
+        ).disabled = true;
+
+
+        return false;
+    }
+
+
+    return true;
+
+}
+
+
+
+// ======================================
+// LOAD BOOKINGS
+// ======================================
+
+async function loadBookings() {
+
+
+    const bookingSelect =
+        document.getElementById(
+            "booking-select"
+        );
+
+
+    if (!token) {
+        return;
+    }
+
+
+    try {
+
+
+        bookingSelect.innerHTML = `
+
+            <option value="">
+                Loading bookings...
+            </option>
+
+        `;
+
+
+        const response =
+            await fetch(
+                `${API_BASE}/bookings/`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Authorization":
+                            `Bearer ${token}`,
+
+                        "Content-Type":
+                            "application/json"
+                    }
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        console.log(
+            "BOOKINGS API RESULT:",
+            result
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.detail ||
+                result.message ||
+                "Unable to load bookings"
+            );
+
+        }
+
+
+        /*
+         * API normally returns array
+         */
+
+        let bookings = result;
+
+
+        /*
+         * Safety:
+         * If API returns {results: []}
+         */
+
+        if (
+            result &&
+            Array.isArray(result.results)
+        ) {
+
+            bookings =
+                result.results;
+
+        }
+
+
+        bookingSelect.innerHTML = `
+
+            <option value="">
+                Select your booking
+            </option>
+
+        `;
+
+
+        if (
+            !Array.isArray(bookings) ||
+            bookings.length === 0
+        ) {
+
+            bookingSelect.innerHTML = `
+
+                <option value="">
+                    No booking found
+                </option>
+
+            `;
+
+            document.getElementById(
+                "pay-button"
+            ).disabled = true;
+
+
+            return;
+
+        }
+
+
+        bookings.forEach(
+            function(booking) {
+
+
+                let roomNumber =
+                    "Unknown Room";
+
+
+                let roomType =
+                    "";
+
+
+                /*
+                 * Your serializer returns:
+                 *
+                 * room: {
+                 *   id,
+                 *   room_number,
+                 *   room_type
+                 * }
+                 */
+
+                if (
+                    booking.room &&
+                    typeof booking.room === "object"
+                ) {
+
+                    roomNumber =
+                        booking.room.room_number ||
+                        "Unknown Room";
+
+
+                    roomType =
+                        booking.room.room_type ||
+                        "";
+
+                }
+
+
+                /*
+                 * In case room is string
+                 */
+
+                else if (
+                    typeof booking.room === "string"
+                ) {
+
+                    roomNumber =
+                        booking.room;
+
+                }
+
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                option.value =
+                    booking.id;
+
+
+                option.textContent =
+                    `Room ${roomNumber} - ${roomType} (${booking.check_in} to ${booking.check_out})`;
+
+
+                bookingSelect.appendChild(
+                    option
+                );
+
+            }
+        );
+
+
+    }
+    catch (error) {
+
+
+        console.error(
+            "Load Bookings Error:",
+            error
+        );
+
+
+        bookingSelect.innerHTML = `
+
+            <option value="">
+                Failed to load bookings
+            </option>
+
+        `;
+
+
+        document.getElementById(
+            "payment-message"
+        ).innerHTML = `
+
+            <div class="alert alert-danger">
+
+                ${error.message}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+// ======================================
+// BOOKING SELECT
+// ======================================
+
+document.getElementById(
+    "booking-select"
+).addEventListener(
+    "change",
+    async function() {
+
+
+        const bookingId =
+            this.value;
+
+
+        const details =
+            document.getElementById(
+                "booking-details"
+            );
+
+
+        if (!bookingId) {
+
+            details.style.display =
+                "none";
+
+            selectedBooking = null;
+
+            return;
+
+        }
+
+
+        try {
+
+
+            details.style.display =
+                "block";
+
+
+            document.getElementById(
+                "customer_name"
+            ).value =
+                "Loading...";
+
+
+            /*
+             * Get selected booking
+             */
+
+            const response =
+                await fetch(
+                    `${API_BASE}/bookings/${bookingId}/`,
+                    {
+                        method: "GET",
+
+                        headers: {
+                            "Authorization":
+                                `Bearer ${token}`,
+
+                            "Content-Type":
+                                "application/json"
+                        }
+                    }
+                );
+
+
+            const booking =
+                await response.json();
+
+
+            console.log(
+                "SELECTED BOOKING:",
+                booking
+            );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    booking.detail ||
+                    booking.message ||
+                    "Booking not found"
+                );
+
+            }
+
+
+            selectedBooking =
+                booking;
+
+
+            // ==================================
+            // GUEST NAME
+            // ==================================
+
+            document.getElementById(
+                "customer_name"
+            ).value =
+                booking.guest_name || "";
+
+
+            // ==================================
+            // EMAIL
+            // ==================================
+
+            document.getElementById(
+                "customer_email"
+            ).value =
+                booking.guest_email || "";
+
+
+            // ==================================
+            // GUESTS
+            // ==================================
+
+            document.getElementById(
+                "guests"
+            ).value =
+                booking.guests || "1";
+
+
+            // ==================================
+            // CHECK IN
+            // ==================================
+
+            document.getElementById(
+                "check_in"
+            ).value =
+                booking.check_in || "";
+
+
+            // ==================================
+            // CHECK OUT
+            // ==================================
+
+            document.getElementById(
+                "check_out"
+            ).value =
+                booking.check_out || "";
+
+
+            // ==================================
+            // ROOM
+            // ==================================
+
+            if (
+                booking.room &&
+                typeof booking.room === "object"
+            ) {
+
+                document.getElementById(
+                    "room_number"
+                ).value =
+                    booking.room.room_number || "";
+
+            }
+            else {
+
+                document.getElementById(
+                    "room_number"
+                ).value =
+                    booking.room || "";
+
+            }
+
+
+        }
+        catch (error) {
+
+
+            console.error(
+                "Booking Details Error:",
+                error
+            );
+
+
+            details.style.display =
+                "none";
+
+
+            document.getElementById(
+                "payment-message"
+            ).innerHTML = `
+
+                <div class="alert alert-danger">
+
+                    ${error.message}
+
+                </div>
+
+            `;
+
+        }
+
+    }
+);
+
+
+
+// ======================================
+// LOAD CART
+// ======================================
+
+function loadCart() {
+
+
+    const orderItems =
+        document.getElementById(
+            "order-items"
+        );
+
+
+    if (cart.length === 0) {
+
+
+        orderItems.innerHTML = `
+
+            <div class="alert alert-warning">
+
+                Your cart is empty.
+
+            </div>
+
+        `;
+
+
+        document.getElementById(
+            "pay-button"
+        ).disabled = true;
+
+
+        return;
+
+    }
+
+
+    orderItems.innerHTML = "";
+
+
+    total = 0;
+
+
+    cart.forEach(
+        function(item) {
+
+
+            const price =
+                Number(item.price) || 0;
+
+
+            const quantity =
+                Number(item.quantity) || 1;
+
+
+            const itemTotal =
+                price * quantity;
+
+
+            total +=
+                itemTotal;
+
+
+            orderItems.innerHTML += `
+
+                <div class="cart-item">
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>
+                            ${item.name}
+                        </strong>
+
+                        <span>
+                            $${itemTotal.toFixed(2)}
+                        </span>
+
+                    </div>
+
+                    <small>
+
+                        Quantity:
+                        ${quantity}
+
+                    </small>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    document.getElementById(
+        "order-total"
+    ).textContent =
+        total.toFixed(2);
+
+}
+
+
+
+// ======================================
+// CREATE ORDER
+// ======================================
+
+document.getElementById(
+    "checkout-form"
+).addEventListener(
+    "submit",
+    async function(event) {
+
+
+        event.preventDefault();
+
+
+        const button =
+            document.getElementById(
+                "pay-button"
+            );
+
+
+        const message =
+            document.getElementById(
+                "payment-message"
+            );
+
+
+        // ==================================
+        // LOGIN CHECK
+        // ==================================
+
+        if (!token) {
+
+            message.innerHTML = `
+
+                <div class="alert alert-danger">
+
+                    Please login first.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        // ==================================
+        // CART CHECK
+        // ==================================
+
+        if (cart.length === 0) {
+
+            message.innerHTML = `
+
+                <div class="alert alert-danger">
+
+                    Your cart is empty.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        // ==================================
+        // BOOKING CHECK
+        // ==================================
+
+        if (!selectedBooking) {
+
+            message.innerHTML = `
+
+                <div class="alert alert-danger">
+
+                    Please select a booking first.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        // ==================================
+        // PHONE
+        // ==================================
+
+        const customerPhone =
+            document.getElementById(
+                "customer_phone"
+            ).value.trim();
+
+
+        if (!customerPhone) {
+
+            message.innerHTML = `
+
+                <div class="alert alert-danger">
+
+                    Please enter your phone number.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        // ==================================
+        // BUTTON
+        // ==================================
+
+        button.disabled = true;
+
+        button.textContent =
+            "Processing Payment...";
+
+
+        message.innerHTML = "";
+
+
+        // ==================================
+        // DUMMY PAYMENT
+        // ==================================
+
+        setTimeout(
+            async function() {
+
+
+                try {
+
+
+                    // ==================================
+                    // ROOM NUMBER
+                    // ==================================
+
+                    let roomNumber = "";
+
+
+                    if (
+                        selectedBooking.room &&
+                        typeof selectedBooking.room === "object"
+                    ) {
+
+                        roomNumber =
+                            selectedBooking.room.room_number || "";
+
+                    }
+                    else {
+
+                        roomNumber =
+                            selectedBooking.room || "";
+
+                    }
+
+
+                    // ==================================
+                    // ORDER DATA
+                    // ==================================
+
+                    const orderData = {
+
+                        customer_name:
+                            selectedBooking.guest_name,
+
+                        customer_email:
+                            selectedBooking.guest_email,
+
+                        customer_phone:
+                            customerPhone,
+
+                        booking_id:
+                            String(
+                                selectedBooking.id
+                            ),
+
+                        room_number:
+                            roomNumber,
+
+                        total:
+                            Number(
+                                total.toFixed(2)
+                            ),
+
+                        items:
+                            cart,
+
+                        payment_method:
+                            "Dummy Payment",
+
+                        payment_status:
+                            "Paid",
+
+                        order_status:
+                            "Confirmed"
+
+                    };
+
+
+                    console.log(
+                        "ORDER DATA:",
+                        orderData
+                    );
+
+
+                    // ==================================
+                    // CREATE ORDER
+                    // ==================================
+
+                    const response =
+                        await fetch(
+                            `${API_BASE}/orders/`,
+                            {
+                                method: "POST",
+
+                                headers: {
+
+                                    "Authorization":
+                                        `Bearer ${token}`,
+
+                                    "Content-Type":
+                                        "application/json"
+
+                                },
+
+                                body:
+                                    JSON.stringify(
+                                        orderData
+                                    )
+
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    console.log(
+                        "ORDER API RESULT:",
+                        result
+                    );
+
+
+                    // ==================================
+                    // ERROR
+                    // ==================================
+
+                    if (!response.ok) {
+
+                        throw new Error(
+
+                            result.detail ||
+                            result.message ||
+                            "Order creation failed"
+
+                        );
+
+                    }
+
+
+                    // ==================================
+                    // SUCCESS
+                    // ==================================
+
+                    localStorage.removeItem(
+                        "cart"
+                    );
+
+
+                    message.innerHTML = `
+
+                        <div class="alert alert-success">
+
+                            <strong>
+                                Payment Successful!
+                            </strong>
+
+                            <br>
+
+                            Your order has been confirmed.
+
+                        </div>
+
+                    `;
+
+
+                    button.disabled =
+                        false;
+
+
+                    button.textContent =
+                        "Payment Successful";
+
+
+                    // ==================================
+                    // CONFIRMATION PAGE
+                    // ==================================
+
+                    setTimeout(
+                        function() {
+
+
+                            window.location.href =
+                                "order-confirmation.html?id=" +
+                                result.id;
+
+
+                        },
+                        1000
+                    );
+
+
+                }
+                catch (error) {
+
+
+                    console.error(
+                        "Order Error:",
+                        error
+                    );
+
+
+                    message.innerHTML = `
+
+                        <div class="alert alert-danger">
+
+                            ${error.message}
+
+                        </div>
+
+                    `;
+
+
+                    button.disabled =
+                        false;
+
+
+                    button.textContent =
+                        "Pay Now";
+
+                }
+
+
+            },
+            2000
+        );
+
+    }
+);
+
+
+
+// ======================================
+// START
+// ======================================
+
+if (checkLogin()) {
+
+    loadBookings();
+
+}
+
+loadCart();
+
+
+</script>
+
+
+</body>
+
+</html>
