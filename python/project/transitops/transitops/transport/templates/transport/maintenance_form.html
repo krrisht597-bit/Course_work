@@ -1,3 +1,4 @@
+```html
 {% extends "transport/base.html" %}
 
 {% block title %}
@@ -12,277 +13,249 @@
 
 <div class="dashboard-container">
 
-    <!-- ===================================== -->
     <!-- PAGE HEADER -->
-    <!-- ===================================== -->
-
     <div class="dashboard-header">
-
         <div>
-
-            <h2 class="mb-1">
-
-                {{ title }}
-
-            </h2>
-
+            <h2 class="mb-1">{{ title }}</h2>
             <p class="text-muted mb-0">
-
                 Add or update maintenance details.
-
             </p>
-
         </div>
 
         <div>
-
             <a href="{% url 'maintenance' %}"
                class="btn btn-outline-secondary">
-
                 <i class="bi bi-arrow-left me-2"></i>
-
                 Back to Maintenance
-
             </a>
-
         </div>
-
     </div>
 
-    <!-- ===================================== -->
     <!-- MAINTENANCE FORM -->
-    <!-- ===================================== -->
-
     <div class="dashboard-panel">
 
         <form method="POST">
-
             {% csrf_token %}
+
+            <!-- General Errors -->
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
 
             <div class="row">
 
                 <!-- Vehicle -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.vehicle.id_for_label }}"
+                           class="form-label">
                         Vehicle
-
                     </label>
-
                     {{ form.vehicle }}
-
+                    {% if form.vehicle.errors %}
+                        <div class="text-danger small">
+                            {{ form.vehicle.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
-                <!-- Title -->
-
+                <!-- Maintenance Title -->
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.title.id_for_label }}"
+                           class="form-label">
                         Maintenance Title
-
                     </label>
-
                     {{ form.title }}
-
+                    {% if form.title.errors %}
+                        <div class="text-danger small">
+                            {{ form.title.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Service Date -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.service_date.id_for_label }}"
+                           class="form-label">
                         Service Date
-
                     </label>
-
                     {{ form.service_date }}
-
+                    {% if form.service_date.errors %}
+                        <div class="text-danger small">
+                            {{ form.service_date.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Service Center -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.service_center.id_for_label }}"
+                           class="form-label">
                         Service Center
-
                     </label>
-
                     {{ form.service_center }}
-
+                    {% if form.service_center.errors %}
+                        <div class="text-danger small">
+                            {{ form.service_center.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Mechanic Name -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.mechanic_name.id_for_label }}"
+                           class="form-label">
                         Mechanic Name
-
                     </label>
-
                     {{ form.mechanic_name }}
-
+                    {% if form.mechanic_name.errors %}
+                        <div class="text-danger small">
+                            {{ form.mechanic_name.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Status -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.status.id_for_label }}"
+                           class="form-label">
                         Status
-
                     </label>
-
                     {{ form.status }}
-
+                    {% if form.status.errors %}
+                        <div class="text-danger small">
+                            {{ form.status.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
-                                <!-- Estimated Cost -->
-
+                <!-- Priority -->
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
-                        Estimated Cost
-
+                    <label for="{{ form.priority.id_for_label }}"
+                           class="form-label">
+                        Priority
                     </label>
+                    {{ form.priority }}
+                    {% if form.priority.errors %}
+                        <div class="text-danger small">
+                            {{ form.priority.errors }}
+                        </div>
+                    {% endif %}
+                </div>
 
+                <!-- Estimated Cost -->
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.estimated_cost.id_for_label }}"
+                           class="form-label">
+                        Estimated Cost
+                    </label>
                     {{ form.estimated_cost }}
-
+                    {% if form.estimated_cost.errors %}
+                        <div class="text-danger small">
+                            {{ form.estimated_cost.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Actual Cost -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.actual_cost.id_for_label }}"
+                           class="form-label">
                         Actual Cost
-
                     </label>
-
                     {{ form.actual_cost }}
-
+                    {% if form.actual_cost.errors %}
+                        <div class="text-danger small">
+                            {{ form.actual_cost.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Odometer Reading -->
-<div class="col-md-6 mb-3">
-    <label class="form-label">Odometer Reading</label>
-    {{ form.odometer_reading }}
-    
-    {% if form.odometer_reading.errors %}
-        <div class="text-danger small">
-            {{ form.odometer_reading.errors }}
-        </div>
-    {% endif %}
-</div>
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.odometer_reading.id_for_label }}"
+                           class="form-label">
+                        Odometer Reading
+                    </label>
+                    {{ form.odometer_reading }}
+                    {% if form.odometer_reading.errors %}
+                        <div class="text-danger small">
+                            {{ form.odometer_reading.errors }}
+                        </div>
+                    {% endif %}
+                </div>
 
                 <!-- Next Service Date -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.next_service_date.id_for_label }}"
+                           class="form-label">
                         Next Service Date
-
                     </label>
-
                     {{ form.next_service_date }}
-
+                    {% if form.next_service_date.errors %}
+                        <div class="text-danger small">
+                            {{ form.next_service_date.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Description -->
-
                 <div class="col-12 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.description.id_for_label }}"
+                           class="form-label">
                         Description
-
                     </label>
-
                     {{ form.description }}
-
+                    {% if form.description.errors %}
+                        <div class="text-danger small">
+                            {{ form.description.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
+                <!-- Remarks -->
+                {% if form.remarks %}
+                    <div class="col-12 mb-3">
+                        <label for="{{ form.remarks.id_for_label }}"
+                               class="form-label">
+                            Remarks
+                        </label>
+                        {{ form.remarks }}
+                        {% if form.remarks.errors %}
+                            <div class="text-danger small">
+                                {{ form.remarks.errors }}
                             </div>
-
-            <!-- ===================================== -->
-            <!-- FORM ERRORS -->
-            <!-- ===================================== -->
-
-            {% if form.errors %}
-
-                <div class="alert alert-danger mt-3">
-
-                    <strong>
-
-                        Please correct the following errors:
-
-                    </strong>
-
-                    {{ form.errors }}
-
-                </div>
-
-            {% endif %}
-
-            <!-- ===================================== -->
-            <!-- INFORMATION -->
-            <!-- ===================================== -->
-
-            <div class="alert alert-info mt-4">
-
-                <i class="bi bi-info-circle me-2"></i>
-
-                Before saving this maintenance record, verify the
-                service date, costs, mechanic details and next
-                service schedule. Maintaining accurate service
-                history helps improve vehicle reliability and
-                reduces unexpected breakdowns.
+                        {% endif %}
+                    </div>
+                {% endif %}
 
             </div>
 
-                        <!-- ===================================== -->
+            <!-- Information -->
+            <div class="alert alert-info mt-3">
+                <i class="bi bi-info-circle me-2"></i>
+                Verify the service date, costs, mechanic details,
+                priority and next service schedule before saving.
+            </div>
+
             <!-- FORM BUTTONS -->
-            <!-- ===================================== -->
-
             <div class="mt-4 d-flex gap-2">
-
-                <button
-                    type="submit"
-                    class="btn btn-primary">
-
+                <button type="submit" class="btn btn-primary">
                     <i class="bi bi-check-circle me-2"></i>
-
                     Save Maintenance
-
                 </button>
 
-                <a
-                    href="{% url 'maintenance' %}"
-                    class="btn btn-outline-secondary">
-
+                <a href="{% url 'maintenance' %}"
+                   class="btn btn-outline-secondary">
                     <i class="bi bi-x-circle me-2"></i>
-
                     Cancel
-
                 </a>
-
             </div>
 
         </form>
-
     </div>
-
 </div>
 
 {% endblock %}
+```

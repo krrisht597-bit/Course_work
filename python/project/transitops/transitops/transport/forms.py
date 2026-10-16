@@ -556,15 +556,16 @@ class MaintenanceForm(forms.ModelForm):
             ),
         }
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+def __init__(self, *args, **kwargs):
+    super().__init__(*args, **kwargs)
 
-      # Odometer optional rakho
-        self.fields["odometer_reading"].required = False
+    # Odometer optional rakho
+    self.fields["odometer_reading"].required = False
 
-        # Default priority
+    # Priority ki default value Medium rakho
+    if not self.is_bound:
         self.fields["priority"].initial = "MEDIUM"
-
+        
 # ==========================================================
 # EXPENSE FORM
 # ==========================================================

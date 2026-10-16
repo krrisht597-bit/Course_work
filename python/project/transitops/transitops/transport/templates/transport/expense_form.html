@@ -1,3 +1,4 @@
+```html
 {% extends "transport/base.html" %}
 
 {% block title %}
@@ -12,210 +13,167 @@
 
 <div class="dashboard-container">
 
-    <!-- ===================================== -->
     <!-- PAGE HEADER -->
-    <!-- ===================================== -->
-
     <div class="dashboard-header">
-
         <div>
-
-            <h2 class="mb-1">
-
-                {{ title }}
-
-            </h2>
-
+            <h2 class="mb-1">{{ title }}</h2>
             <p class="text-muted mb-0">
-
                 Add or update expense details.
-
             </p>
-
         </div>
 
         <div>
-
             <a href="{% url 'expenses' %}"
                class="btn btn-outline-secondary">
-
                 <i class="bi bi-arrow-left me-2"></i>
-
                 Back to Expenses
-
             </a>
-
         </div>
-
     </div>
 
-    <!-- ===================================== -->
     <!-- EXPENSE FORM -->
-    <!-- ===================================== -->
-
     <div class="dashboard-panel">
 
-        <form method="POST"
-              enctype="multipart/form-data">
-
+        <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
+
+            <!-- General Errors -->
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
 
             <div class="row">
 
                 <!-- Vehicle -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.vehicle.id_for_label }}"
+                           class="form-label">
                         Vehicle
-
                     </label>
-
                     {{ form.vehicle }}
-
+                    {% if form.vehicle.errors %}
+                        <div class="text-danger small">
+                            {{ form.vehicle.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Trip -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.trip.id_for_label }}"
+                           class="form-label">
                         Trip
-
                     </label>
-
                     {{ form.trip }}
+                    {% if form.trip.errors %}
+                        <div class="text-danger small">
+                            {{ form.trip.errors }}
+                        </div>
+                    {% endif %}
+                </div>
 
+                <!-- Expense Title -->
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.title.id_for_label }}"
+                           class="form-label">
+                        Expense Title
+                    </label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                        <div class="text-danger small">
+                            {{ form.title.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Expense Category -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.category.id_for_label }}"
+                           class="form-label">
                         Expense Category
-
                     </label>
-
                     {{ form.category }}
-
+                    {% if form.category.errors %}
+                        <div class="text-danger small">
+                            {{ form.category.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Expense Date -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.expense_date.id_for_label }}"
+                           class="form-label">
                         Expense Date
-
                     </label>
-
                     {{ form.expense_date }}
-
+                    {% if form.expense_date.errors %}
+                        <div class="text-danger small">
+                            {{ form.expense_date.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
                 <!-- Amount -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
-                        Amount
-
+                    <label for="{{ form.amount.id_for_label }}"
+                           class="form-label">
+                        Amount (₹)
                     </label>
-
                     {{ form.amount }}
-
+                    {% if form.amount.errors %}
+                        <div class="text-danger small">
+                            {{ form.amount.errors }}
+                        </div>
+                    {% endif %}
                 </div>
 
-                                <!-- Description -->
-
+                <!-- Description -->
                 <div class="col-12 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.description.id_for_label }}"
+                           class="form-label">
                         Description
-
                     </label>
-
                     {{ form.description }}
-
+                    {% if form.description.errors %}
+                        <div class="text-danger small">
+                            {{ form.description.errors }}
+                        </div>
+                    {% endif %}
                 </div>
-
-                
-
-                
-                <!-- Current Receipt -->
-
-                
 
             </div>
 
-            <!-- ===================================== -->
-            <!-- FORM ERRORS -->
-            <!-- ===================================== -->
-
+            <!-- All Field Errors -->
             {% if form.errors %}
-
                 <div class="alert alert-danger mt-3">
-
-                    <strong>
-
-                        Please correct the following errors:
-
-                    </strong>
-
+                    <strong>Please correct the following errors:</strong>
                     {{ form.errors }}
-
                 </div>
-
             {% endif %}
 
-            <!-- ===================================== -->
             <!-- INFORMATION -->
-            <!-- ===================================== -->
-
             <div class="alert alert-info mt-4">
-
                 <i class="bi bi-info-circle me-2"></i>
-
-                Verify the expense category, amount, payment details,
-                and description before saving. Keeping accurate expense
-                records helps generate reliable financial reports and
-                improves cost tracking.
-
+                Verify the expense title, category, amount, date and
+                description before saving. Accurate records help
+                generate reliable financial reports.
             </div>
 
-                        <!-- ===================================== -->
             <!-- FORM BUTTONS -->
-            <!-- ===================================== -->
-
             <div class="mt-4 d-flex gap-2">
-
-                <button
-                    type="submit"
-                    class="btn btn-primary">
-
+                <button type="submit" class="btn btn-primary">
                     <i class="bi bi-check-circle me-2"></i>
-
                     Save Expense
-
                 </button>
 
-                <a
-                    href="{% url 'expenses' %}"
-                    class="btn btn-outline-secondary">
-
+                <a href="{% url 'expenses' %}"
+                   class="btn btn-outline-secondary">
                     <i class="bi bi-x-circle me-2"></i>
-
                     Cancel
-
                 </a>
-
             </div>
 
         </form>
@@ -225,3 +183,4 @@
 </div>
 
 {% endblock %}
+```

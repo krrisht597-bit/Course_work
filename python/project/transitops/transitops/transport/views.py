@@ -10,6 +10,9 @@ from django.shortcuts import render
 from django.shortcuts import redirect
 from django.shortcuts import get_object_or_404
 
+from .models import FuelRecord
+from .forms import FuelRecordForm
+
 from .models import (
     Vehicle,
     Driver,
@@ -660,6 +663,7 @@ def trip_delete(request, pk):
 # FUEL LIST
 # ==========================================================
 
+
 @login_required
 def fuel_list(request):
 
@@ -668,62 +672,48 @@ def fuel_list(request):
         "trip",
     ).order_by("-fuel_date")
 
+    # Total fuel quantity
     total_quantity = (
         records.aggregate(
-            Sum("quantity")
-        )["quantity__sum"] or 0
+            total=Sum("quantity")
+        )["total"] or 0
     )
 
+    # Total fuel cost
     total_cost = (
         records.aggregate(
-            Sum("total_cost")
-        )["total_cost__sum"] or 0
+            total=Sum("total_cost")
+        )["total"] or 0
     )
 
+    # Number of unique vehicles with fuel records
     vehicle_count = (
         records.values("vehicle")
         .distinct()
         .count()
     )
 
+    # Average quantity per fuel record
     average_quantity = (
         records.aggregate(
-            Avg("quantity")
-        )["quantity__avg"] or 0
+            average=Avg("quantity")
+        )["average"] or 0
     )
 
+    # Average fuel cost per litre
     average_cost = (
-        records.aggregate(
-            Avg("total_cost")
-        )["total_cost__avg"] or 0
+        total_cost / total_quantity
+        if total_quantity > 0
+        else 0
     )
 
     context = {
-
         "records": records,
-
-        "total_quantity": round(
-            total_quantity,
-            2,
-        ),
-
-        "total_cost": round(
-            total_cost,
-            2,
-        ),
-
+        "total_quantity": round(total_quantity, 2),
+        "total_cost": round(total_cost, 2),
         "vehicle_count": vehicle_count,
-
-        "average_quantity": round(
-            average_quantity,
-            2,
-        ),
-
-        "average_cost": round(
-            average_cost,
-            2,
-        ),
-
+        "average_quantity": round(average_quantity, 2),
+        "average_cost": round(average_cost, 2),
     }
 
     return render(
@@ -732,23 +722,33 @@ def fuel_list(request):
         context,
     )
 
+
+# ==========================================
+# ADD FUEL RECORD
+# ==========================================
+
 @login_required
 def fuel_create(request):
 
     if request.method == "POST":
-
         form = FuelRecordForm(request.POST)
 
         if form.is_valid():
-
             form.save()
 
-            messages.success(request, "Fuel record added successfully.")
+            messages.success(
+                request,
+                "Fuel record added successfully."
+            )
 
             return redirect("fuel")
 
-    else:
+        messages.error(
+            request,
+            "Please correct the errors in the fuel form."
+        )
 
+    else:
         form = FuelRecordForm()
 
     return render(
@@ -761,29 +761,43 @@ def fuel_create(request):
     )
 
 
+# ==========================================
+# UPDATE FUEL RECORD
+# ==========================================
+
 @login_required
 def fuel_update(request, pk):
 
-    fuel = get_object_or_404(FuelRecord, pk=pk)
+    fuel = get_object_or_404(
+        FuelRecord,
+        pk=pk,
+    )
 
     if request.method == "POST":
-
         form = FuelRecordForm(
             request.POST,
             instance=fuel,
         )
 
         if form.is_valid():
-
             form.save()
 
-            messages.success(request, "Fuel record updated.")
+            messages.success(
+                request,
+                "Fuel record updated successfully."
+            )
 
             return redirect("fuel")
 
-    else:
+        messages.error(
+            request,
+            "Please correct the errors in the fuel form."
+        )
 
-        form = FuelRecordForm(instance=fuel)
+    else:
+        form = FuelRecordForm(
+            instance=fuel,
+        )
 
     return render(
         request,
@@ -795,16 +809,25 @@ def fuel_update(request, pk):
     )
 
 
+# ==========================================
+# DELETE FUEL RECORD
+# ==========================================
+
 @login_required
 def fuel_delete(request, pk):
 
-    fuel = get_object_or_404(FuelRecord, pk=pk)
+    fuel = get_object_or_404(
+        FuelRecord,
+        pk=pk,
+    )
 
     if request.method == "POST":
-
         fuel.delete()
 
-        messages.success(request, "Fuel record deleted.")
+        messages.success(
+            request,
+            "Fuel record deleted successfully."
+        )
 
         return redirect("fuel")
 
@@ -816,7 +839,6 @@ def fuel_delete(request, pk):
             "title": "Delete Fuel Record",
         },
     )
-
 
 # ==========================================================
 # MAINTENANCE
@@ -1178,11 +1200,12 @@ def analytics(request):
     )
 
     avg_fuel_cost = (
-        FuelRecord.objects.aggregate(
-            Avg("total_cost")
-        )["total_cost__avg"] or 0
-    )
+    fuel_cost / fuel_quantity
+    if fuel_quantity > 0
+    else 0
+)
 
+    
     completed_maintenance = Maintenance.objects.filter(
         status="COMPLETED"
     ).count()

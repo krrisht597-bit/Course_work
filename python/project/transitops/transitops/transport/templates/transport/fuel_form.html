@@ -12,264 +12,281 @@
 
 <div class="dashboard-container">
 
-    <!-- ===================================== -->
     <!-- PAGE HEADER -->
-    <!-- ===================================== -->
-
     <div class="dashboard-header">
-
         <div>
-
-            <h2 class="mb-1">
-
-                {{ title }}
-
-            </h2>
-
+            <h2 class="mb-1">{{ title }}</h2>
             <p class="text-muted mb-0">
-
                 Add or update fuel record.
-
             </p>
-
         </div>
 
         <div>
-
             <a href="{% url 'fuel' %}"
                class="btn btn-outline-secondary">
-
                 <i class="bi bi-arrow-left me-2"></i>
-
                 Back to Fuel Records
-
             </a>
-
         </div>
-
     </div>
 
-    <!-- ===================================== -->
     <!-- FUEL FORM -->
-    <!-- ===================================== -->
-
     <div class="dashboard-panel">
 
-        <form method="POST">
-
+        <form method="POST" novalidate>
             {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
 
             <div class="row">
 
                 <!-- Vehicle -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
-                        Vehicle
-
+                    <label for="{{ form.vehicle.id_for_label }}"
+                           class="form-label">
+                        Vehicle <span class="text-danger">*</span>
                     </label>
 
                     {{ form.vehicle }}
 
+                    {% for error in form.vehicle.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <!-- Trip -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.trip.id_for_label }}"
+                           class="form-label">
                         Trip
-
                     </label>
 
                     {{ form.trip }}
 
+                    {% for error in form.trip.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <!-- Fuel Date -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
-                        Fuel Date
-
+                    <label for="{{ form.fuel_date.id_for_label }}"
+                           class="form-label">
+                        Fuel Date <span class="text-danger">*</span>
                     </label>
 
                     {{ form.fuel_date }}
 
+                    {% for error in form.fuel_date.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <!-- Fuel Station -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.fuel_station.id_for_label }}"
+                           class="form-label">
                         Fuel Station
-
                     </label>
 
                     {{ form.fuel_station }}
 
+                    {% for error in form.fuel_station.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <!-- Quantity -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
-                        Quantity (Litres)
-
+                    <label for="{{ form.quantity.id_for_label }}"
+                           class="form-label">
+                        Quantity (Litres) <span class="text-danger">*</span>
                     </label>
 
                     {{ form.quantity }}
 
+                    {% for error in form.quantity.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <!-- Price Per Litre -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
-                        Price Per Litre
-
+                    <label for="{{ form.price_per_litre.id_for_label }}"
+                           class="form-label">
+                        Price Per Litre (₹)
                     </label>
 
                     {{ form.price_per_litre }}
 
+                    {% for error in form.price_per_litre.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
-                                <!-- Total Cost -->
-
+                <!-- Total Cost -->
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
-                        Total Cost
-
+                    <label for="{{ form.total_cost.id_for_label }}"
+                           class="form-label">
+                        Total Cost (₹) <span class="text-danger">*</span>
                     </label>
 
                     {{ form.total_cost }}
 
+                    {% for error in form.total_cost.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                    <small class="text-muted">
+                        Automatically calculated from quantity × price per litre.
+                    </small>
                 </div>
 
                 <!-- Odometer Reading -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.odometer_reading.id_for_label }}"
+                           class="form-label">
                         Odometer Reading
-
                     </label>
 
                     {{ form.odometer_reading }}
 
+                    {% for error in form.odometer_reading.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <!-- Payment Mode -->
-
                 <div class="col-md-6 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.payment_mode.id_for_label }}"
+                           class="form-label">
                         Payment Mode
-
                     </label>
 
                     {{ form.payment_mode }}
 
+                    {% for error in form.payment_mode.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <!-- Remarks -->
-
                 <div class="col-12 mb-3">
-
-                    <label class="form-label">
-
+                    <label for="{{ form.remarks.id_for_label }}"
+                           class="form-label">
                         Remarks
-
                     </label>
 
                     {{ form.remarks }}
 
+                    {% for error in form.remarks.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
-
-                            </div>
-
-            <!-- ===================================== -->
-            <!-- FORM ERRORS -->
-            <!-- ===================================== -->
-
-            {% if form.errors %}
-
-                <div class="alert alert-danger mt-3">
-
-                    <strong>
-
-                        Please correct the following errors:
-
-                    </strong>
-
-                    {{ form.errors }}
-
-                </div>
-
-            {% endif %}
-
-            <!-- ===================================== -->
-            <!-- INFORMATION -->
-            <!-- ===================================== -->
-
-            <div class="alert alert-info mt-4">
-
-                <i class="bi bi-info-circle me-2"></i>
-
-                Please verify the vehicle, fuel quantity, odometer
-                reading and total cost before saving the record.
-                Accurate fuel records help monitor fuel efficiency
-                and operating expenses.
 
             </div>
 
-                        <!-- ===================================== -->
+            <!-- GENERAL FORM ERRORS -->
+            {% if form.errors %}
+                <div class="alert alert-danger mt-3">
+                    <strong>Please correct the highlighted errors.</strong>
+                    <p class="mb-0 mt-1">
+                        Check the messages shown under each field.
+                    </p>
+                </div>
+            {% endif %}
+
+            <!-- INFORMATION -->
+            <div class="alert alert-info mt-4">
+                <i class="bi bi-info-circle me-2"></i>
+                Verify the vehicle, fuel quantity, price per litre,
+                odometer reading and total cost before saving.
+                Accurate fuel records help monitor operating expenses.
+            </div>
+
             <!-- FORM BUTTONS -->
-            <!-- ===================================== -->
-
-            <div class="mt-4 d-flex gap-2">
-
-                <button
-                    type="submit"
-                    class="btn btn-primary">
-
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">
                     <i class="bi bi-check-circle me-2"></i>
-
                     Save Fuel Record
-
                 </button>
 
-                <a
-                    href="{% url 'fuel' %}"
-                    class="btn btn-outline-secondary">
-
+                <a href="{% url 'fuel' %}"
+                   class="btn btn-outline-secondary">
                     <i class="bi bi-x-circle me-2"></i>
-
                     Cancel
-
                 </a>
-
             </div>
 
         </form>
-
     </div>
-
 </div>
 
+{% endblock %}
+
+```html
+{% block js %}
+<script>
+(function () {
+    function setupFuelCalculation() {
+        const quantityInput = document.getElementById("id_quantity");
+        const priceInput = document.getElementById("id_price_per_litre");
+        const totalInput = document.getElementById("id_total_cost");
+
+        console.log("Fuel calculation loaded:", {
+            quantity: quantityInput,
+            price: priceInput,
+            total: totalInput
+        });
+
+        if (!quantityInput || !priceInput || !totalInput) {
+            console.error("Fuel fields not found. Check forms.py field IDs.");
+            return;
+        }
+
+        function calculateTotal() {
+            const quantity = parseFloat(quantityInput.value);
+            const price = parseFloat(priceInput.value);
+
+            if (quantityInput.value !== "" && priceInput.value !== "" &&
+                Number.isFinite(quantity) && Number.isFinite(price)) {
+                totalInput.value = (quantity * price).toFixed(2);
+            }
+        }
+
+        quantityInput.addEventListener("input", calculateTotal);
+        priceInput.addEventListener("input", calculateTotal);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", setupFuelCalculation);
+    } else {
+        setupFuelCalculation();
+    }
+})();
+</script>
 {% endblock %}
