@@ -51,9 +51,7 @@
 
 </head>
 
-
 <body>
-
 
 <!-- =========================
      NAVBAR
@@ -71,7 +69,6 @@
 
         </a>
 
-
         <button class="navbar-toggler"
                 type="button"
                 data-toggle="collapse"
@@ -84,7 +81,6 @@
             Menu
 
         </button>
-
 
         <div class="collapse navbar-collapse"
              id="ftco-nav">
@@ -102,7 +98,6 @@
 
                 </li>
 
-
                 <li class="nav-item">
 
                     <a href="rooms.html"
@@ -114,7 +109,6 @@
 
                 </li>
 
-
                 <li class="nav-item">
 
                     <a href="restaurant.html"
@@ -125,7 +119,6 @@
                     </a>
 
                 </li>
-
 
                 <li class="nav-item active">
 
@@ -145,8 +138,6 @@
     </div>
 
 </nav>
-
-
 
 <!-- =========================
      HERO
@@ -187,7 +178,6 @@
 
                     </p>
 
-
                     <h1 class="mb-4 bread">
                         Checkout
                     </h1>
@@ -202,8 +192,6 @@
 
 </div>
 
-
-
 <!-- =========================
      CHECKOUT SECTION
 ========================= -->
@@ -213,7 +201,6 @@
     <div class="container">
 
         <div class="row">
-
 
             <!-- =========================
                  CUSTOMER DETAILS
@@ -233,87 +220,38 @@
 
                 </div>
 
-
                 <form id="checkout-form">
-
-
-                    <!-- NAME -->
-
-                    <div class="form-group">
-
-                        <label for="customer_name">
-                            Full Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="customer_name"
-                            class="form-control"
-                            placeholder="Enter your full name"
-                            required>
-
-                    </div>
-
-
-
-                    <!-- EMAIL -->
-
-                    <div class="form-group">
-
-                        <label for="customer_email">
-                            Email
-                        </label>
-
-                        <input
-                            type="email"
-                            id="customer_email"
-                            class="form-control"
-                            placeholder="Enter your email"
-                            required>
-
-                    </div>
-
-
-
-                    <!-- PHONE -->
-
-                    <div class="form-group">
-
-                        <label for="customer_phone">
-                            Phone Number (optional)
-                        </label>
-
-                        <input
-                            type="tel"
-                            id="customer_phone"
-                            class="form-control"
-                            placeholder="Enter your phone number"
-                            >
-
-                    </div>
-
-
-
-                    <!-- BOOKING (loaded automatically from your account) -->
-                    <div class="form-group">
-                        <label for="booking_id">Your Booking</label>
-                        <select id="booking_id" class="form-control" required>
-                            <option value="">Loading your bookings...</option>
-                        </select>
-                    </div>
-                    <div id="booking-details"></div>
+                    <!-- ROOM NUMBER -->
                     <div class="form-group">
                         <label for="room_number">Room Number</label>
-                        <input type="text" id="room_number" class="form-control" readonly>
+                        <input type="text" id="room_number" class="form-control"
+                               placeholder="Enter your Room Number" autocomplete="off" required>
                     </div>
-                    <!-- PAYMENT METHOD -->
+                    <div id="booking-details"></div>
 
+                    <!-- GUEST DETAILS (filled automatically from your booking) -->
+                    <div class="form-group">
+                        <label for="customer_name">Full Name</label>
+                        <input type="text" id="customer_name" class="form-control"
+                               placeholder="Filled automatically from your booking" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer_email">Email</label>
+                        <input type="email" id="customer_email" class="form-control"
+                               placeholder="Filled automatically from your booking" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer_phone">Phone Number (optional)</label>
+                        <input type="tel" id="customer_phone" class="form-control"
+                               placeholder="Enter your phone number">
+                    </div>
+
+                    <!-- PAYMENT METHOD -->
                     <div class="form-group">
 
                         <label>
                             Payment Method
                         </label>
-
 
                         <div class="border rounded p-3">
 
@@ -341,15 +279,11 @@
 
                     </div>
 
-
-
                     <!-- MESSAGE -->
 
                     <div id="checkout-message"
                          class="mb-3">
                     </div>
-
-
 
                     <!-- BUTTON -->
 
@@ -362,12 +296,9 @@
 
                     </button>
 
-
                 </form>
 
             </div>
-
-
 
             <!-- =========================
                  ORDER SUMMARY
@@ -381,16 +312,13 @@
                         Your Order
                     </h3>
 
-
                     <div id="checkout-items">
 
                         <!-- Cart items will load here -->
 
                     </div>
 
-
                     <hr>
-
 
                     <div class="d-flex justify-content-between">
 
@@ -408,9 +336,7 @@
 
                     </div>
 
-
                     <br>
-
 
                     <a href="cart.html"
                        class="btn btn-secondary">
@@ -423,14 +349,11 @@
 
             </div>
 
-
         </div>
 
     </div>
 
 </section>
-
-
 
 <!-- =========================
      FOOTER
@@ -471,8 +394,6 @@
 
 </footer>
 
-
-
 <!-- =========================
      LOADER
 ========================= -->
@@ -507,8 +428,6 @@
 
 </div>
 
-
-
 <!-- =========================
      JAVASCRIPT LIBRARIES
 ========================= -->
@@ -535,8 +454,6 @@
 
 <script src="js/main.js"></script>
 
-
-
 <!-- =========================
      CHECKOUT JAVASCRIPT
 ========================= -->
@@ -549,7 +466,6 @@ initCheckout({
     button: "payment-button", message: "checkout-message", form: "checkout-form"
 });
 </script>
-
 
 </body>
 

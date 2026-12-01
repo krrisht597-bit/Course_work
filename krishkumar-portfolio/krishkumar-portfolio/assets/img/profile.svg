@@ -1,0 +1,10 @@
+<svg width="560" height="760" viewBox="0 0 560 760" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ed63e"/><stop offset="1" stop-color="#0f3d12"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8ffb0"/></linearGradient></defs>
+<rect width="560" height="760" fill="url(#g)"/>
+<g opacity=".18" stroke="#fff" fill="none" stroke-width="2"><circle cx="460" cy="120" r="170"/><circle cx="460" cy="120" r="110"/><circle cx="80" cy="700" r="200"/></g>
+<text x="280" y="300" text-anchor="middle" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="190" fill="url(#t)">KT</text>
+<text x="280" y="400" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="34" fill="#fff" opacity=".95">&lt; Full Stack Dev /&gt;</text>
+<g font-family="Poppins,Arial,sans-serif" font-size="22" fill="#eaffea" opacity=".9">
+<text x="70" y="500">Python · Django · DRF</text><text x="70" y="540">REST APIs · JWT</text><text x="70" y="580">SQLite · MongoDB</text></g>
+</svg>

@@ -106,7 +106,7 @@ class Cactus:
             self.y,
             self.x + 25,
             self.y + 40,
-            fill="green"
+            fill="RED"
         )
 
         self.arm1 = canvas.create_rectangle(
@@ -114,7 +114,7 @@ class Cactus:
             self.y - 15,
             self.x + 12,
             self.y + 10,
-            fill="green"
+            fill="RED"
         )
 
         self.arm2 = canvas.create_rectangle(
@@ -122,7 +122,7 @@ class Cactus:
             self.y - 10,
             self.x + 20,
             self.y + 5,
-            fill="green"
+            fill="RED"
         )
 
     def move(self):

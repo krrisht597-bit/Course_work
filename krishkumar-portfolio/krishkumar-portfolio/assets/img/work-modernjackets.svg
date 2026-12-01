@@ -1,0 +1,33 @@
+<svg width="800" height="550" viewBox="0 0 800 550" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1a0d"/><stop offset="1" stop-color="#050a05"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ed63e"/><stop offset="1" stop-color="#b8ffb0"/></linearGradient>
+<linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CE65C" stop-opacity=".9"/><stop offset="1" stop-color="#5CE65C" stop-opacity=".15"/></linearGradient>
+</defs>
+<rect width="800" height="550" fill="url(#bg)"/>
+<circle cx="120" cy="480" r="120" fill="#5CE65C" opacity=".10"/>
+<rect x="20" y="50" width="760" height="450" rx="18" fill="#0b130b" stroke="#2a3d2a"/>
+<rect x="20" y="50" width="760" height="40" rx="18" fill="#101c10"/>
+<circle cx="44" cy="70" r="5" fill="#ff5f57"/><circle cx="62" cy="70" r="5" fill="#febc2e"/><circle cx="80" cy="70" r="5" fill="#28c840"/>
+<text x="400" y="74" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#7f927f">Modern Jackets — Shop</text>
+<text x="40" y="118" font-family="Poppins,Arial,sans-serif" font-size="16" font-weight="700" fill="#e9fbe9">MODERN JACKETS</text>
+<rect x="560" y="102" width="130" height="24" rx="12" fill="#142214" stroke="#2a3d2a"/><text x="574" y="118" font-family="Poppins,Arial,sans-serif" font-size="10" fill="#7f927f">Search jackets...</text>
+<rect x="705" y="102" width="55" height="24" rx="12" fill="url(#gr)"/><text x="732" y="118" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="10" font-weight="600" fill="#06120a">Cart 2</text>
+<g transform="translate(40,150)"><rect width="150" height="150" rx="12" fill="#142214" stroke="#2a3d2a"/>
+<path d="M45 35 L65 28 Q75 40 85 28 L105 35 L128 62 L112 76 L104 66 L104 125 L46 125 L46 66 L38 76 L22 62 Z" fill="#2e7d32"/>
+<path d="M75 40 L75 125" stroke="#a5f3a0" stroke-width="3"/><path d="M65 28 Q75 46 85 28" fill="none" stroke="#a5f3a0" stroke-width="3"/>
+<rect x="52" y="88" width="16" height="3" rx="1.5" fill="#a5f3a0"/><rect x="82" y="88" width="16" height="3" rx="1.5" fill="#a5f3a0"/></g><g transform="translate(225,150)"><rect width="150" height="150" rx="12" fill="#142214" stroke="#2a3d2a"/>
+<path d="M45 35 L65 28 Q75 40 85 28 L105 35 L128 62 L112 76 L104 66 L104 125 L46 125 L46 66 L38 76 L22 62 Z" fill="#37474f"/>
+<path d="M75 40 L75 125" stroke="#cfd8dc" stroke-width="3"/><path d="M65 28 Q75 46 85 28" fill="none" stroke="#cfd8dc" stroke-width="3"/>
+<rect x="52" y="88" width="16" height="3" rx="1.5" fill="#cfd8dc"/><rect x="82" y="88" width="16" height="3" rx="1.5" fill="#cfd8dc"/></g><g transform="translate(410,150)"><rect width="150" height="150" rx="12" fill="#142214" stroke="#2a3d2a"/>
+<path d="M45 35 L65 28 Q75 40 85 28 L105 35 L128 62 L112 76 L104 66 L104 125 L46 125 L46 66 L38 76 L22 62 Z" fill="#5d4037"/>
+<path d="M75 40 L75 125" stroke="#d7ccc8" stroke-width="3"/><path d="M65 28 Q75 46 85 28" fill="none" stroke="#d7ccc8" stroke-width="3"/>
+<rect x="52" y="88" width="16" height="3" rx="1.5" fill="#d7ccc8"/><rect x="82" y="88" width="16" height="3" rx="1.5" fill="#d7ccc8"/></g><g transform="translate(595,150)"><rect width="150" height="150" rx="12" fill="#142214" stroke="#2a3d2a"/>
+<path d="M45 35 L65 28 Q75 40 85 28 L105 35 L128 62 L112 76 L104 66 L104 125 L46 125 L46 66 L38 76 L22 62 Z" fill="#1b5e20"/>
+<path d="M75 40 L75 125" stroke="#69f0ae" stroke-width="3"/><path d="M65 28 Q75 46 85 28" fill="none" stroke="#69f0ae" stroke-width="3"/>
+<rect x="52" y="88" width="16" height="3" rx="1.5" fill="#69f0ae"/><rect x="82" y="88" width="16" height="3" rx="1.5" fill="#69f0ae"/></g><text x="40" y="328" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#cfe8cf">Bomber Jacket</text><text x="40" y="348" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" fill="#5CE65C">₹2,499</text><text x="225" y="328" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#cfe8cf">Denim Jacket</text><text x="225" y="348" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" fill="#5CE65C">₹1,999</text><text x="410" y="328" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#cfe8cf">Leather Biker</text><text x="410" y="348" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" fill="#5CE65C">₹4,299</text><text x="595" y="328" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#cfe8cf">Puffer Jacket</text><text x="595" y="348" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" fill="#5CE65C">₹3,199</text>
+<rect x="40" y="375" width="720" height="105" rx="12" fill="#142214" stroke="#2a3d2a"/>
+<text x="62" y="405" font-family="Poppins,Arial,sans-serif" font-size="12" fill="#cfe8cf">Order summary</text>
+<text x="62" y="432" font-family="Poppins,Arial,sans-serif" font-size="11" fill="#7f927f">2 items · Shipping free</text>
+<text x="62" y="458" font-family="Poppins,Arial,sans-serif" font-size="16" font-weight="600" fill="#e9fbe9">Total ₹4,498</text>
+<rect x="560" y="410" width="180" height="40" rx="20" fill="url(#gr)"/><text x="650" y="435" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" fill="#06120a">Pay with Razorpay</text>
+</svg>

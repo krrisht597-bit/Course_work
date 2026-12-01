@@ -3,13 +3,15 @@ from django.urls import path
 from myapp.views import (
     RoomAPI,
     RoomById,
+    RoomCustomerInfoAPI, 
+
 
     BookingAPI,
     BookingById,
     BookingCancelAPI,
     AdminBookingAPI,
     AdminBookingByIdAPI,
-
+    
     FoodAPI,
     FoodById,
 
@@ -35,6 +37,11 @@ urlpatterns = [
         RoomById.as_view()
     ),
 
+    path(
+    'room-customer-info/',
+    RoomCustomerInfoAPI.as_view(),
+    name='room-customer-info'
+    ),
 
     # Bookings
     path(

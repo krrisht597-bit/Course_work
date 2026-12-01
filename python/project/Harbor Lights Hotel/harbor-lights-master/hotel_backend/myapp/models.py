@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.contrib.auth.models import User
 
 class Room(models.Model):
     room_number = models.CharField(max_length=20)
@@ -12,10 +13,8 @@ class Room(models.Model):
         return self.room_number
 
 class Booking(models.Model):
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
+    user = models.ForeignKey(User,
         on_delete=models.CASCADE,
-        related_name="bookings",
         null=True,
         blank=True,
     )

@@ -23,7 +23,9 @@ class BookingSerializer(serializers.ModelSerializer):
     room = serializers.CharField(
         write_only=True
     )
-
+    
+    user = serializers.CharField(source="user_id", read_only=True)   # <-- ye nayi line
+    
     class Meta:
         model = Booking
 

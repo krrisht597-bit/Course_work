@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="Krishkumar Thakur — Full Stack Developer (Python, Django, Django REST Framework, REST APIs, SQL, SQLite, MongoDB). Explore my projects and get in touch.">
+   <meta name="robots" content="index, follow">
+   <meta name="author" content="Krishkumar Thakur">
+   <meta property="og:title" content="Krishkumar Thakur | Full Stack Developer">
+   <meta property="og:description" content="Python & Django developer building practical web applications and backend REST APIs.">
+   <meta property="og:type" content="website">
+   <meta name="theme-color" content="#050a05">
+
+   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
+   <link rel="stylesheet" href="assets/vendor/remixicon/remixicon.css">
+   <link rel="stylesheet" href="assets/css/styles.css">
+
+   <title>Krishkumar Thakur | Full Stack Developer</title>
+</head>
+<body>
+   <!--==================== HEADER & NAV ====================-->
+   <header class="header" id="header">
+      <nav class="nav container">
+         <a href="#home" class="nav__logo">Krish<span>.</span></a>
+
+         <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+               <li><a href="#home" class="nav__link active-link">Home</a></li>
+               <li><a href="#about" class="nav__link">About</a></li>
+               <li><a href="#work" class="nav__link">Projects</a></li>
+               <li><a href="#service" class="nav__link">What I Do</a></li>
+               <li><a href="#skills" class="nav__link">Skills</a></li>
+               <li><a href="#education" class="nav__link">Education</a></li>
+               <li><a href="#contact" class="nav__contact">Contact me</a></li>
+            </ul>
+
+            <button class="nav__close" id="nav-close" aria-label="Close menu">
+               <i class="ri-close-large-line"></i>
+            </button>
+         </div>
+
+         <button class="nav__toggle" id="nav-toggle" aria-label="Open menu">
+            <i class="ri-menu-line"></i>
+         </button>
+      </nav>
+   </header>
+
+   <!--==================== MAIN ====================-->
+   <main class="main">
+      <!-- CUSTOM CURSOR -->
+      <div class="cursor" aria-hidden="true"></div>
+
+      <!--==================== HOME ====================-->
+      <section class="home section" id="home">
+         <div class="home__container container grid">
+            <div class="home__data">
+               <h3 class="home__subtitle">Hi! I'm Krishkumar Thakur — Based in Gujarat, India</h3>
+
+               <h1 class="home__title">
+                  Full Stack Developer &amp; <br>
+                  <span id="home-typed">Django Developer</span>
+               </h1>
+
+               <p class="home__description">
+                  Motivated fresher building practical web applications and backend REST APIs
+                  with Python, Django and Django REST Framework.
+               </p>
+
+               <div class="home__buttons">
+                  <a href="assets/docs/Krishkumar-Thakur-Resume.pdf" class="button" download>
+                     Download Resume <i class="ri-download-2-line"></i>
+                  </a>
+                  <a href="https://github.com/krrisht597-bit" target="_blank" rel="noopener" class="button button--ghost">
+                     GitHub <i class="ri-github-fill"></i>
+                  </a>
+               </div>
+            </div>
+
+            <div class="home__image">
+               <div class="home__perspective">
+                  <div class="home__card">
+                     <!-- Replace profile.svg with your own photo (e.g. assets/img/profile.png) -->
+                     <img src="assets/img/profile.svg" alt="Krishkumar Thakur" class="home__img">
+                  </div>
+                  <div class="home__blob blob-big"></div>
+               </div>
+
+               <a href="#about" class="home__explore" aria-label="Scroll to About">
+                  <span class="home__text" id="home-text">EXPLORE - MORE - LET'S -</span>
+                  <i class="ri-arrow-down-line"></i>
+               </a>
+            </div>
+         </div>
+
+         <div class="blob-small home__blob-1"></div>
+      </section>
+
+      <!--==================== ABOUT ====================-->
+      <section class="about section" id="about">
+         <div class="about__container container grid">
+            <h2 class="about__title">
+               About Me: Motivated fresher who enjoys <span>backend development</span>
+               and building <span>practical web apps</span>.
+            </h2>
+
+            <div class="about__data">
+               <p class="about__description">
+                  I'm an aspiring Web Developer with hands-on learning in Python, Django, Django REST
+                  Framework (DRF), REST APIs, SQL, SQLite, MongoDB, HTML and CSS. I'm currently
+                  learning React.js and pursuing <b>Full Stack Web Development with AI</b> at TOPS
+                  Technologies, focused on building real projects and backend APIs.
+               </p>
+
+               <ul class="about__facts">
+                  <li><i class="ri-map-pin-line"></i> Bardoli Road, Gujarat</li>
+                  <li><i class="ri-translate-2"></i> English • Hindi</li>
+                  <li><i class="ri-code-box-line"></i> Currently learning React.js</li>
+               </ul>
+
+               <a href="#contact" class="button">Contact me <i class="ri-arrow-right-line"></i></a>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== PROJECTS ====================-->
+      <section class="work section" id="work">
+         <h2 class="section__title">View My <span>Projects</span></h2>
+
+         <div class="work__container container grid">
+            <!-- 1 -->
+            <article class="work__card">
+               <div class="work__image">
+                  <img src="assets/img/work-transitops.svg" alt="TransitOps fleet management dashboard">
+                  <a href="https://github.com/krrisht597-bit" target="_blank" rel="noopener" class="work__link" aria-label="TransitOps on GitHub">
+                     <i class="ri-arrow-right-up-line"></i>
+                  </a>
+               </div>
+               <div class="work__body">
+                  <span class="work__number">01</span>
+                  <h3 class="work__name">TransitOps — Fleet &amp; Transport Management System</h3>
+                  <p class="work__description">
+                     A web-based fleet management system for tracking vehicles, drivers, trips, fuel,
+                     maintenance, expenses, and operational performance.
+                  </p>
+                  <ul class="work__list">
+                     <li>Built CRUD-based modules for vehicles, drivers, trips, fuel records, maintenance and expenses with authenticated user access.</li>
+                     <li>Implemented dashboard analytics using Django ORM for fleet utilization, trip completion, revenue, expenses, fuel costs and maintenance metrics.</li>
+                     <li>Developed reporting and alert features to monitor ongoing trips, maintenance status, driver availability and overall fleet performance.</li>
+                  </ul>
+                  <ul class="chips">
+                     <li>Python</li><li>Django</li><li>SQLite</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>Chart.js</li>
+                  </ul>
+               </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="work__card">
+               <div class="work__image">
+                  <img src="assets/img/work-modernjackets.svg" alt="Modern Jackets e-commerce store">
+                  <a href="https://github.com/krrisht597-bit" target="_blank" rel="noopener" class="work__link" aria-label="Modern Jackets on GitHub">
+                     <i class="ri-arrow-right-up-line"></i>
+                  </a>
+               </div>
+               <div class="work__body">
+                  <span class="work__number">02</span>
+                  <h3 class="work__name">Modern Jackets — E-Commerce Web Application</h3>
+                  <p class="work__description">
+                     A full-stack e-commerce platform for browsing jackets, managing carts and orders,
+                     and completing online payments.
+                  </p>
+                  <ul class="work__list">
+                     <li>Built product browsing, search, cart, checkout, user authentication and order management workflows using Django.</li>
+                     <li>Implemented order and payment processing with Razorpay, including payment verification and order status tracking.</li>
+                     <li>Designed a responsive product-focused interface with interactive sliders and dynamic product data using Django templates and JavaScript.</li>
+                  </ul>
+                  <p class="work__ai"><i class="ri-openai-fill"></i> AI-assisted development: ChatGPT for debugging, code suggestions and workflow.</p>
+                  <ul class="chips">
+                     <li>Python</li><li>Django</li><li>SQLite</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>Razorpay</li>
+                  </ul>
+               </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="work__card">
+               <div class="work__image">
+                  <img src="assets/img/work-harborlights.svg" alt="Harbor Lights hotel and restaurant system">
+                  <a href="https://github.com/krrisht597-bit" target="_blank" rel="noopener" class="work__link" aria-label="Harbor Lights on GitHub">
+                     <i class="ri-arrow-right-up-line"></i>
+                  </a>
+               </div>
+               <div class="work__body">
+                  <span class="work__number">03</span>
+                  <h3 class="work__name">Harbor Lights — Hotel &amp; Restaurant Management System</h3>
+                  <p class="work__description">
+                     A full-stack hotel management platform for room booking, restaurant ordering,
+                     and hotel operations.
+                  </p>
+                  <ul class="work__list">
+                     <li>Built REST APIs for room management, hotel bookings, food items and customer orders using Django REST Framework and MongoDB.</li>
+                     <li>Implemented JWT-based authentication with protected API endpoints, along with room availability checks and booking cancellation workflows.</li>
+                     <li>Developed a restaurant ordering system with cart, checkout, order tracking and an admin dashboard for managing rooms, food items and bookings.</li>
+                  </ul>
+                  <p class="work__ai"><i class="ri-openai-fill"></i> AI-assisted development: ChatGPT for debugging, API development help and frontend/backend improvements.</p>
+                  <ul class="chips">
+                     <li>Python</li><li>DRF</li><li>MongoDB</li><li>JWT</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li>
+                  </ul>
+               </div>
+            </article>
+         </div>
+      </section>
+
+      <!--==================== SERVICES ====================-->
+      <section class="services section" id="service">
+         <h2 class="section__title"><span>What</span> I Do</h2>
+
+         <div class="services__container container grid">
+            <p class="services__description">
+               Here's what I work on — backend-focused web development, from database design and
+               REST APIs to complete full-stack applications.
+            </p>
+
+            <div class="services__list grid">
+               <article class="services__card services-open">
+                  <button class="services__button" aria-expanded="true">
+                     <h3 class="services__name">Backend Development</h3>
+                     <i class="ri-add-line"></i>
+                  </button>
+                  <div class="services__data"><div class="services__inner">
+                     <ul class="services__items">
+                        <li>Python &amp; Django applications</li>
+                        <li>Authenticated user access</li>
+                        <li>Django ORM analytics</li>
+                        <li>CRUD modules</li>
+                     </ul>
+                  </div></div>
+               </article>
+
+               <article class="services__card">
+                  <button class="services__button" aria-expanded="false">
+                     <h3 class="services__name">REST API Development</h3>
+                     <i class="ri-add-line"></i>
+                  </button>
+                  <div class="services__data"><div class="services__inner">
+                     <ul class="services__items">
+                        <li>Django REST Framework</li>
+                        <li>JWT authentication</li>
+                        <li>Protected endpoints</li>
+                        <li>Testing with Postman</li>
+                     </ul>
+                  </div></div>
+               </article>
+
+               <article class="services__card">
+                  <button class="services__button" aria-expanded="false">
+                     <h3 class="services__name">Full-Stack Web Apps</h3>
+                     <i class="ri-add-line"></i>
+                  </button>
+                  <div class="services__data"><div class="services__inner">
+                     <ul class="services__items">
+                        <li>HTML, CSS &amp; JavaScript</li>
+                        <li>Bootstrap responsive UI</li>
+                        <li>Chart.js dashboards</li>
+                        <li>Razorpay payments</li>
+                     </ul>
+                  </div></div>
+               </article>
+
+               <article class="services__card">
+                  <button class="services__button" aria-expanded="false">
+                     <h3 class="services__name">Databases</h3>
+                     <i class="ri-add-line"></i>
+                  </button>
+                  <div class="services__data"><div class="services__inner">
+                     <ul class="services__items">
+                        <li>SQL</li>
+                        <li>SQLite</li>
+                        <li>MongoDB</li>
+                        <li>Data modelling for bookings, orders &amp; fleets</li>
+                     </ul>
+                  </div></div>
+               </article>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== SKILLS ====================-->
+      <section class="skills section" id="skills">
+         <h2 class="section__title">My <span>Skills</span></h2>
+
+         <div class="skills__container container grid">
+            <p class="skills__description">
+               The tools and technologies I've learned and used while building my projects. I'm
+               still learning every day — React.js is next on the list.
+            </p>
+
+            <div class="skills__content">
+               <h3 class="skills__title"><i class="ri-pages-line"></i> Frontend</h3>
+               <ul class="skills__list">
+                  <li class="skills__item"><img src="assets/img/skills-frontend-1.svg" alt="">HTML</li>
+                  <li class="skills__item"><img src="assets/img/skills-frontend-2.svg" alt="">CSS</li>
+                  <li class="skills__item"><img src="assets/img/skills-frontend-3.svg" alt="">JavaScript</li>
+                  <li class="skills__item"><img src="assets/img/skill-bootstrap.svg" alt="">Bootstrap</li>
+                  <li class="skills__item"><img src="assets/img/skills-frontend-4.svg" alt="">React.js <em>(learning)</em></li>
+               </ul>
+            </div>
+
+            <div class="skills__content">
+               <h3 class="skills__title"><i class="ri-server-line"></i> Backend</h3>
+               <ul class="skills__list">
+                  <li class="skills__item"><img src="assets/img/skill-python.svg" alt="">Python</li>
+                  <li class="skills__item"><img src="assets/img/skill-django.svg" alt="">Django</li>
+                  <li class="skills__item"><img src="assets/img/skill-drf.svg" alt="">Django REST Framework</li>
+                  <li class="skills__item"><img src="assets/img/skill-rest.svg" alt="">REST APIs</li>
+                  <li class="skills__item"><img src="assets/img/skill-jwt.svg" alt="">JWT Auth</li>
+               </ul>
+            </div>
+
+            <div class="skills__content">
+               <h3 class="skills__title"><i class="ri-database-2-line"></i> Databases</h3>
+               <ul class="skills__list">
+                  <li class="skills__item"><img src="assets/img/skill-sql.svg" alt="">SQL</li>
+                  <li class="skills__item"><img src="assets/img/skill-sqlite.svg" alt="">SQLite</li>
+                  <li class="skills__item"><img src="assets/img/skill-mongodb.svg" alt="">MongoDB</li>
+               </ul>
+            </div>
+
+            <div class="skills__content">
+               <h3 class="skills__title"><i class="ri-code-s-slash-line"></i> Tools &amp; AI</h3>
+               <ul class="skills__list">
+                  <li class="skills__item"><img src="assets/img/skills-frontend-7.svg" alt="">GitHub</li>
+                  <li class="skills__item"><img src="assets/img/skill-vscode.svg" alt="">VS Code</li>
+                  <li class="skills__item"><img src="assets/img/skill-postman.svg" alt="">Postman</li>
+                  <li class="skills__item"><i class="ri-openai-fill skills__ri"></i>ChatGPT <em>(browsing &amp; debugging)</em></li>
+               </ul>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== EDUCATION ====================-->
+      <section class="education section" id="education">
+         <h2 class="section__title"><span>My</span> Education</h2>
+
+         <div class="education__container container grid">
+            <article class="education__card">
+               <i class="ri-award-line education__icon"></i>
+               <span class="education__status">Ongoing</span>
+               <h3 class="education__title">Full Stack Web Development with AI</h3>
+               <p class="education__place">TOPS Technologies</p>
+               <p class="education__meta">Certification</p>
+            </article>
+
+            <article class="education__card">
+               <i class="ri-graduation-cap-line education__icon"></i>
+               <span class="education__status">2026</span>
+               <h3 class="education__title">Senior Secondary (12th)</h3>
+               <p class="education__place">Surya Bal Shiksha Niketan Sr. Sec. School, NIOS</p>
+               <p class="education__meta">Percentage: <b>73.6%</b></p>
+            </article>
+
+            <article class="education__card">
+               <i class="ri-graduation-cap-line education__icon"></i>
+               <span class="education__status">2023</span>
+               <h3 class="education__title">Secondary (10th)</h3>
+               <p class="education__place">JB &amp; KARP Vidya Sankul, CBSE</p>
+               <p class="education__meta">Percentage: <b>51%</b></p>
+            </article>
+
+            <article class="education__card">
+               <i class="ri-translate-2 education__icon"></i>
+               <span class="education__status">Languages</span>
+               <h3 class="education__title">English • Hindi</h3>
+               <p class="education__place">Spoken &amp; written</p>
+               <p class="education__meta">Communication</p>
+            </article>
+         </div>
+      </section>
+
+      <!--==================== CONTACT ====================-->
+      <section class="contact section" id="contact">
+         <h2 class="section__title">Contact <span>Me</span></h2>
+
+         <div class="contact__container container grid">
+            <form class="contact__form" id="contact-form" novalidate>
+               <div class="contact__group">
+                  <label for="user_name" class="contact__label">Name</label>
+                  <input type="text" id="user_name" name="name" class="contact__input" placeholder="Your name" required autocomplete="name">
+               </div>
+               <div class="contact__group">
+                  <label for="user_email" class="contact__label">Email</label>
+                  <input type="email" id="user_email" name="email" class="contact__input" placeholder="you@example.com" required autocomplete="email">
+               </div>
+               <div class="contact__group">
+                  <label for="user_message" class="contact__label">Message</label>
+                  <textarea id="user_message" name="message" class="contact__input contact__area" placeholder="Tell me about your project or opportunity" required></textarea>
+               </div>
+               <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+
+               <button type="submit" class="button contact__button" id="contact-button">
+                  Send Message <i class="ri-send-plane-fill"></i>
+               </button>
+               <p class="contact__status" id="contact-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="contact__info">
+               <a href="mailto:krrisht597@gmail.com" class="contact__card">
+                  <i class="ri-mail-line"></i>
+                  <div><h3 class="contact__title">Email</h3><address class="contact__address">krrisht597@gmail.com</address></div>
+                  <i class="ri-arrow-right-up-line contact__arrow"></i>
+               </a>
+               <a href="tel:+917014165518" class="contact__card">
+                  <i class="ri-phone-line"></i>
+                  <div><h3 class="contact__title">Phone number</h3><address class="contact__address">+91-7014165518</address></div>
+                  <i class="ri-arrow-right-up-line contact__arrow"></i>
+               </a>
+               <a href="https://www.google.com/maps/search/?api=1&query=Bardoli+Road+Gujarat" target="_blank" rel="noopener" class="contact__card">
+                  <i class="ri-map-pin-line"></i>
+                  <div><h3 class="contact__title">Location</h3><address class="contact__address">Bardoli Road, Gujarat</address></div>
+                  <i class="ri-arrow-right-up-line contact__arrow"></i>
+               </a>
+               <a href="https://linkedin.com/in/krrish-thakur-b8b86a399/" target="_blank" rel="noopener" class="contact__card">
+                  <i class="ri-linkedin-box-fill"></i>
+                  <div><h3 class="contact__title">LinkedIn</h3><address class="contact__address">krrish-thakur</address></div>
+                  <i class="ri-arrow-right-up-line contact__arrow"></i>
+               </a>
+               <a href="https://github.com/krrisht597-bit" target="_blank" rel="noopener" class="contact__card">
+                  <i class="ri-github-fill"></i>
+                  <div><h3 class="contact__title">GitHub</h3><address class="contact__address">krrisht597-bit</address></div>
+                  <i class="ri-arrow-right-up-line contact__arrow"></i>
+               </a>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <!--==================== FOOTER ====================-->
+   <footer class="footer">
+      <div class="footer__container container grid">
+         <h2 class="footer__title">
+            COLLABORATE WITH KRISH AND START YOUR JOURNEY IN WEB DEVELOPMENT TODAY.
+         </h2>
+
+         <ul class="footer__links">
+            <li><a href="#work" class="footer__link">Projects</a></li>
+            <li><a href="#service" class="footer__link">Services</a></li>
+            <li><a href="#skills" class="footer__link">Skills</a></li>
+         </ul>
+
+         <div class="footer__social">
+            <a href="https://github.com/krrisht597-bit" target="_blank" rel="noopener" class="footer__social-link" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+            <a href="https://linkedin.com/in/krrish-thakur-b8b86a399/" target="_blank" rel="noopener" class="footer__social-link" aria-label="LinkedIn"><i class="ri-linkedin-box-fill"></i></a>
+            <a href="mailto:krrisht597@gmail.com" class="footer__social-link" aria-label="Email"><i class="ri-mail-line"></i></a>
+         </div>
+      </div>
+
+      <p class="footer__copy">&#169; <span id="year">2026</span> Krishkumar Thakur. All Rights Reserved.</p>
+   </footer>
+
+   <!--========== SCROLL UP ==========-->
+   <a href="#home" class="scrollup" id="scroll-up" aria-label="Scroll to top">
+      <i class="ri-arrow-up-line"></i>
+   </a>
+
+   <script src="assets/vendor/scrollreveal.min.js"></script>
+   <script src="assets/vendor/typed.umd.js"></script>
+   <script src="assets/js/main.js"></script>
+</body>
+</html>
