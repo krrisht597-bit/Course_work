@@ -7,51 +7,59 @@
 </head>
 <body>
     
-
     <script>
-        //primitive
-        let num =123.45;
-        console.log(num);
-        console.log(typeof(num));
+        //1. Primitive Data Types=Primitive data types 
+        // ek single value store karte hain
 
-        let bigNum = 10000n;
-        console.log(bigNum);
-        console.log(typeof(bigNum));
+        let age = 20;
+    console.log(age);
+    console.log(typeof(age)) //= Number
+    
+       let name = "krish";
+    console.log(name);
+    console.log(typeof(name));   //= string
+    
+        let bignum=1000n;;;
+    console.log(bignum);
+    console.log(typeof(bignum)); //= bigint
 
-        let name= "megha"
-        console.log(name);
-        console.log(typeof(name));
-
-        let flag = true;
-        console.log(flag);
-        console.log(typeof(flag));
+        let flag=true;
+    console.log(flag);
+    console.log(typeof(flag));   //= boolean
 
         let msg;
-         console.log(msg);
-        console.log(typeof(msg));
+    console.log(msg);
+    console.log(typeof(msg));   //= undefined=tab aata hai
+                            // jab variable declare kiya ho, 
+                    //lekin usko koi value assign nahi ki ho.
 
         let res=null;
-        console.log(res);
-        console.log(typeof(res));
-        
+    console.log(res);
+    console.log(typeof(res));  //= object 
+            //null = Value jaan-bujhkar empty rakhi.
+    
+    
+    //2. non-primitive=on-Primitive data types multiple values 
+    //ya complex data ko store kar sakte hain.
+    
+        let user={name:"krish",email:"krish.@yoo.com"};
+    console.log(user);
+    // console.log(typeof(user));  //= object 
 
-        //non-primitive
-        let user={name:'megha',email:'m@test.com'};
-         console.log(user);
-        console.log(typeof(user));
-
+ //object kyun aaya?
+//Kyunki user ek object hai. Object
+//mein hum data ko key-value pair mein store karte hain.
+    
         let fruist =['apple','banana','kiwi'];
-         console.log(fruist);
-        console.log(typeof(fruist));
+    console.log(fruist);
+    console.log(typeof(fruist));  //=Array
 
         function test(){
             console.log("here")
         }
          console.log(test);
         console.log(typeof(test));
-        
-        
-        
     </script>
+
 </body>
 </html>

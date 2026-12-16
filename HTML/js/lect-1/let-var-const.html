@@ -6,33 +6,34 @@
     <title>Document</title>
 </head>
 <body>
-    
-    <script>
-        let m=100;
-        //redeclare not possible but redefine possible
+     <script>
+        //let=//redeclare=Variable dobara banana not possible 
+        // but redefine=Value change karna possible
+
+        let m=100
         console.log(m);
-       // let m=200;=>gen error
-       m=90;
-       console.log(m);
-
-       //var
-
-       var x=78;
-       //redeclare  possible but redefine possible
-       console.log(x)
-       var x=67;
-       console.log(x);
-       x=56;
-       console.log(x);
-
-       //const =>redeclare not possible but redefine not possible
-       
-       const pi=3.14;
-       console.log(pi);
-       //pi=2.3=>error gen
-       
-       
+       // Same scope mein same naam ka let dobara declare 
+       // nahi kar sakte nhi toh error ata ha.
+       // let m=200
+            m=10
+        console.log(m);
         
-    </script>
+
+        //var=//redeclare  possible but redefine possible
+        
+        var age = 20;
+        var age = 25;
+
+        console.log(age);
+
+          //const =>redeclare not possible 
+          //but redefine not possible
+
+          const a= 20;
+          console.log(a);
+          
+        
+
+     </script>
 </body>
 </html>
