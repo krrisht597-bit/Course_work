@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            text-align: center;
+        }
+        .container{
+            padding: 20px;
+            display: grid;
+            grid-template-areas: 'header header header'
+                                  'aside section section'
+                                  'footer footer footer';
+        }
+        header{
+            background-color: aqua;
+            grid-area: header;
+            padding: 20px 0px;
+        }
+        aside{
+            background-color: orange;
+            height: 300px;
+            grid-area: aside;
+        }
+        section{
+            background-color: yellow;
+            height: 300px;
+            grid-area: section;
+        }
+        footer{
+             background-color: aqua;
+            grid-area: footer;
+            padding: 20px 0px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>Header</header>
+   
+        <aside>Aside bar</aside>
+        <section>Section</section>
+    
+    <footer>Footer</footer>
+    </div>
+</body>
+</html>

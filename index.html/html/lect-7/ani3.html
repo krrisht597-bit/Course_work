@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .hero{
+            padding: 100px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+
+        }
+        img {
+            height: 400px;
+            width: 400px;
+            transform: translate(-350px, 0px) rotate(-180deg);
+            animation-name: plateAni;
+            animation-delay: 1s;
+            animation-duration: 2s;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes plateAni {
+            0% {
+                transform: translate(-350px, 0px) rotate(-90deg);
+            }
+
+            100% {
+                transform: translate(0px, 0px) rotate(0deg);
+            }
+        }
+        .hero-text{
+             
+            padding: 50px;
+        }
+        .hero-text > p,h1,button{
+           
+             transform: translate(0px, 100px);
+            animation-name: textUp;
+            animation-delay: 1s;
+            animation-duration: 2s;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes textUp {
+            0%{
+                transform: translate(0px,100px);
+            }
+            100%{
+                transform: translate(0px,0px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <img src="plate.png" alt="">
+        <div class="hero-text">
+        <h1>
+            The Spectacle Before Us
+            <br>
+            Was Indeed Sublime.
+        </h1>
+        <p>
+            Apparently, we had reached a great height in the atmosphere, for the sky was a dead black, and which lifts the horizon of the sea to the level of the spectator on a hillside.
+        </p>
+        <div>
+            <button>Order Now</button>
+        </div>
+    </div>
+    </div>
+</body>
+
+</html>

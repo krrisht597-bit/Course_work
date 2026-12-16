@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .relative-div{
+            padding: 30px;
+            background-color: gray;
+            position: relative;
+            top:100px;
+            height: 300px;
+        }
+        .abs-pos{
+            height: 30px;
+            width: 30px;
+            background-color: black;
+            position: absolute;
+            top:0;
+            left: 0;
+        }
+        .fixed{
+            height: 300px;
+            width: 300px;
+            background-color: black;
+            color: white;
+            position: fixed;
+            right: 10px;
+            top:200px;
+            z-index: 1;
+        }
+        .sticky{
+            padding: 20px;
+            background-color: brown;
+            text-align: center;
+            position: sticky;
+            top:0;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="sticky">
+        sticky div
+    </div>
+    <div class="relative-div">
+        Relative example
+        <div class="abs-pos">
+            
+        </div>
+    </div>
+    <div class="fixed">
+        fixed div example
+    </div>
+     <div class="relative-div">
+        Relative example
+        <div class="abs-pos">
+            
+        </div>
+    </div>
+     <div class="relative-div">
+        Relative example
+        <div class="abs-pos">
+            
+        </div>
+    </div>
+     <div class="relative-div">
+        Relative example
+        <div class="abs-pos">
+            
+        </div>
+    </div>
+     <div class="relative-div">
+        Relative example
+        <div class="abs-pos">
+            
+        </div>
+    </div>
+     <div class="relative-div">
+        Relative example
+        <div class="abs-pos">
+            
+        </div>
+    </div>
+</body>
+</html>

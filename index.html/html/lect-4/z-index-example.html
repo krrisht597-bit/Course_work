@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main{
+            position: relative;
+        }
+        .box{
+            height: 200px;
+            width: 200px;
+            position: absolute;
+        }
+        #box-1{
+            top:50px;
+            left: 50px;
+            background-color: red;
+            z-index: 1;
+        }
+         #box-2{
+            top:100px;
+            left: 100px;
+            background-color: green;
+            z-index: 0;
+        }
+         #box-3{
+            top:150px;
+            left: 150px;
+            background-color: blue;
+            z-index: -1;
+        }
+        .card{
+            position: relative;
+            top:100px;
+            height: 400px;
+            width: 300px;
+        }
+        .card img{
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            z-index: 0;
+        }
+        .card:hover .text-div{
+            display: block;
+        }
+        .text-div{
+            position: absolute;
+            z-index: 1;
+              height: 100%;
+            width: 100%;
+            background-color: rgba(0,0,0,0.2);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+   <!-- <div class="main">
+     <div class="box" id="box-1"></div>
+    <div class="box" id="box-2"></div>
+    <div class="box" id="box-3"></div>
+   </div> -->
+
+    <div class="card">
+        <div class="text-div">
+            <h1>Welcome</h1>
+        </div>
+        <img src="../lect-3/images.jpeg" alt="">
+    </div>
+</body>
+</html>
